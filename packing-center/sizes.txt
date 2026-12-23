@@ -1,0 +1,15 @@
+Squares covering squares: improved coverings. Exact coordinates are in certificates/.
+Compared with the page as of 22 December 2026. Decimals are cut off, not rounded.
+
+scs13.gif   n = 13   A = 9.81555+   side = 3.13297+   (listed: A = 9.74264+, David Paterson)
+scs15.gif   n = 15   A = 11.84730+   side = 3.44199+   (listed: A = 11.84721+, Ryan Chi)
+scs20.gif   n = 20   A = 16.02074+   side = 4.00259+   (listed: A = 16.00000+, trivial grid, no picture)
+scs22.gif   n = 22   A = 17.83022+   side = 4.22258+   (listed: A = 17.82100+, David Cantrell)
+scs23.gif   n = 23   A = 19.02662+   side = 4.36195+   (listed: A = 19.02461+, Abdulfayyod Mukhamedov)
+scs30.gif   n = 30   A = 25.08955+   side = 5.00894+   (listed: A = 25.00000+, trivial grid, no picture)
+scs31.gif   n = 31   A = 25.87180+   side = 5.08643+   (listed: A = 25.52700+, David Paterson)
+scs42.gif   n = 42   A = 36.19091+   side = 6.01588+   (listed: A = 36.00000+, trivial grid, no picture)
+scs43.gif   n = 43   A = 36.64107+   side = 6.05318+   (listed: A = 36.60800+, David Paterson)
+scs44.gif   n = 44   A = 37.73633+   side = 6.14299+   (listed: A = 37.47056+, David Paterson)
+scs46.gif   n = 46   A = 40.30990+   side = 6.34900+   (listed: A = 39.77036+, Ryan Chi and d/dx)
+scs47.gif   n = 47   A = 41.35736+   side = 6.43096+   (listed: A = 41.34484+, Ryan Chi and d/dx)

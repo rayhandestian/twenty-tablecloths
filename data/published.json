@@ -1,0 +1,872 @@
+{
+ "tri-circle": {
+  "shape": 3,
+  "container": 0,
+  "records": {
+   "1": {
+    "value": 0.28867513459481287,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "2": {
+    "value": 0.4330127018922193,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "1997"
+   },
+   "3": {
+    "value": 0.5212654191524526,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "June 2009"
+   },
+   "4": {
+    "value": 0.6207625748473035,
+    "slack": 0.0,
+    "by": "Trevor Green",
+    "date": "July 1999"
+   },
+   "5": {
+    "value": 0.7247857272762799,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "June 2009"
+   },
+   "6": {
+    "value": 0.8660254037844386,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "7": {
+    "value": 0.892,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "July 2009"
+   },
+   "8": {
+    "value": 0.9690627763272738,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "June 2009"
+   },
+   "9": {
+    "value": 1.01456,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "10": {
+    "value": 1.0886170867385743,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "July 2005"
+   },
+   "11": {
+    "value": 1.14249,
+    "slack": 1e-05,
+    "by": "Luke Genovese",
+    "date": "December 2026"
+   },
+   "12": {
+    "value": 1.18644,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "13": {
+    "value": 1.2541511049797767,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "August 2009"
+   },
+   "14": {
+    "value": 1.29,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "August 2009"
+   },
+   "15": {
+    "value": 1.343,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "August 2009"
+   },
+   "16": {
+    "value": 1.392,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "August 2009"
+   },
+   "17": {
+    "value": 1.434,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "August 2009"
+   },
+   "18": {
+    "value": 1.475,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "August 2009"
+   }
+  }
+ },
+ "square-triangle": {
+  "shape": 4,
+  "container": 3,
+  "records": {
+   "1": {
+    "value": 1.0352761804100827,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "2": {
+    "value": 1.322,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "March 2009"
+   },
+   "3": {
+    "value": 2.108,
+    "slack": 0.001,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "4": {
+    "value": 2.3094010767585034,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "5": {
+    "value": 2.534,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "6": {
+    "value": 3.168,
+    "slack": 0.001,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "7": {
+    "value": 3.327,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "May 2009"
+   },
+   "8": {
+    "value": 3.495,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "9": {
+    "value": 3.711,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "May 2009"
+   },
+   "10": {
+    "value": 4.20424,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "11": {
+    "value": 4.35736,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "12": {
+    "value": 4.50628,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   }
+  }
+ },
+ "square-circle": {
+  "shape": 4,
+  "container": 0,
+  "records": {
+   "1": {
+    "value": 0.5,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "2": {
+    "value": 0.5857864376269049,
+    "slack": 0.0,
+    "by": "Trevor Green (proved)",
+    "date": "August 1999"
+   },
+   "3": {
+    "value": 0.794,
+    "slack": 0.001,
+    "by": "Trevor Green (proved)",
+    "date": "August 1999"
+   },
+   "4": {
+    "value": 1.0,
+    "slack": 0.0,
+    "by": "Trevor Green (proved)",
+    "date": "August 1999"
+   },
+   "5": {
+    "value": 1.028,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "6": {
+    "value": 1.126,
+    "slack": 0.001,
+    "by": "Erich Friedman",
+    "date": "August 1999"
+   },
+   "7": {
+    "value": 1.24188,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "8": {
+    "value": 1.37642,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "9": {
+    "value": 1.5,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "10": {
+    "value": 1.546,
+    "slack": 0.001,
+    "by": "Trevor Green",
+    "date": "August 1999"
+   },
+   "11": {
+    "value": 1.608,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "March 2009"
+   },
+   "12": {
+    "value": 1.71239,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "13": {
+    "value": 1.78149,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "14": {
+    "value": 1.883,
+    "slack": 0.001,
+    "by": "David Cantrell",
+    "date": "July 2002"
+   },
+   "15": {
+    "value": 1.991,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "16": {
+    "value": 2.007,
+    "slack": 0.001,
+    "by": "Maurizio Morandi",
+    "date": "May 2009"
+   },
+   "17": {
+    "value": 2.04718,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "18": {
+    "value": 2.1248,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   }
+  }
+ },
+ "tri-triangle": {
+  "shape": 3,
+  "container": 3,
+  "records": {
+   "1": {
+    "value": 1,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "2": {
+    "value": 1,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "3": {
+    "value": 1.5,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "4": {
+    "value": 2,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "5": {
+    "value": 2,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "6": {
+    "value": 2.3333333333333335,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "7": {
+    "value": 2.5,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "1999"
+   },
+   "8": {
+    "value": 2.6666666666666665,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "9": {
+    "value": 3,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "10": {
+    "value": 3,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "11": {
+    "value": 3.25,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "1999"
+   },
+   "12": {
+    "value": 3.3333333333333335,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "1999"
+   },
+   "13": {
+    "value": 3.5,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "1999"
+   },
+   "14": {
+    "value": 3.6666666666666665,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "15": {
+    "value": 3.75,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "1999"
+   },
+   "16": {
+    "value": 4,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "17": {
+    "value": 4,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "18": {
+    "value": 4.2,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   },
+   "19": {
+    "value": 4.25,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   },
+   "20": {
+    "value": 4.4,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   },
+   "21": {
+    "value": 4.5,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   },
+   "22": {
+    "value": 4.6,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   },
+   "23": {
+    "value": 4.75,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   },
+   "24": {
+    "value": 4.8,
+    "slack": 0.0,
+    "by": "Changrui Yao",
+    "date": "December 2026"
+   }
+  }
+ },
+ "tri-square": {
+  "shape": 3,
+  "container": 4,
+  "records": {
+   "1": {
+    "value": 0.4641016151377544,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "2": {
+    "value": 0.7320508075688772,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "3": {
+    "value": 0.9282032302755088,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "4": {
+    "value": 1.098076211353316,
+    "slack": 0.0,
+    "by": "Erich Friedman",
+    "date": "August 2002"
+   },
+   "5": {
+    "value": 1.2451905283832891,
+    "slack": 0.0,
+    "by": "David Cantrell",
+    "date": "July 2005"
+   },
+   "6": {
+    "value": 1.4130906536601389,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "7": {
+    "value": 1.5310889132455352,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "8": {
+    "value": 1.6698729810778072,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "9": {
+    "value": 1.7716812979770433,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "10": {
+    "value": 1.8887,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "11": {
+    "value": 1.98371,
+    "slack": 1e-05,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "12": {
+    "value": 2.0864888963832415,
+    "slack": 0.0,
+    "by": "Maurizio Morandi",
+    "date": "April 2009"
+   },
+   "13": {
+    "value": 2.18062,
+    "slack": 1e-05,
+    "by": "Wei-Hong Lee",
+    "date": "December 2026"
+   },
+   "14": {
+    "value": 2.2880712407912016,
+    "slack": 0.0,
+    "by": "Wei-Hong Lee",
+    "date": "December 2026"
+   },
+   "15": {
+    "value": 2.3548,
+    "slack": 1e-05,
+    "by": "Wei-Hong Lee",
+    "date": "December 2026"
+   },
+   "16": {
+    "value": 2.4562538144963235,
+    "slack": 0.0,
+    "by": "Wei-Hong Lee",
+    "date": "December 2026"
+   },
+   "17": {
+    "value": 2.53824556991624,
+    "slack": 0.0,
+    "by": "Wei-Hong Lee",
+    "date": "December 2026"
+   },
+   "18": {
+    "value": 2.6164,
+    "slack": 1e-05,
+    "by": "Wei-Hong Lee",
+    "date": "December 2026"
+   }
+  }
+ },
+ "square-square": {
+  "shape": 4,
+  "container": 4,
+  "records": {
+   "1": {
+    "value": 1.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "2": {
+    "value": 1.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "3": {
+    "value": 1.272019649514069,
+    "slack": 0.0,
+    "by": "Dudeney",
+    "date": "1931"
+   },
+   "4": {
+    "value": 2.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "5": {
+    "value": 2.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "6": {
+    "value": 2.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "7": {
+    "value": 2.2071067811865475,
+    "slack": 0.0,
+    "by": "Trevor Green",
+    "date": "September 2000"
+   },
+   "8": {
+    "value": 2.414213562373095,
+    "slack": 0.0,
+    "by": "Trevor Green",
+    "date": "September 2000"
+   },
+   "9": {
+    "value": 3.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "10": {
+    "value": 3.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "11": {
+    "value": 3.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "12": {
+    "value": 3.0158879289522678,
+    "slack": 1.657886083084037e-06,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "13": {
+    "value": 3.121320343559643,
+    "slack": 0.0,
+    "by": "David Paterson",
+    "date": "July 2002"
+   },
+   "14": {
+    "value": 3.296182640570756,
+    "slack": 1.5169058857900097e-06,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "15": {
+    "value": 3.4419776292126016,
+    "slack": 1.4526529463765314e-06,
+    "by": "Ryan Chi",
+    "date": "September 2026"
+   },
+   "16": {
+    "value": 4.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "17": {
+    "value": 4.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "18": {
+    "value": 4.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "19": {
+    "value": 4.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "20": {
+    "value": 4.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "21": {
+    "value": 4.121320343559643,
+    "slack": 0.0,
+    "by": "David Paterson",
+    "date": "July 2002"
+   },
+   "22": {
+    "value": 4.221492627021869,
+    "slack": 0.00011843985769477428,
+    "by": "David Cantrell",
+    "date": "August 2002"
+   },
+   "23": {
+    "value": 4.3617209906182675,
+    "slack": 1.1463363547292715e-06,
+    "by": "Abdulfayyod Mukhamedov",
+    "date": "September 2026"
+   },
+   "24": {
+    "value": 4.473030292765745,
+    "slack": 0.00011177964823172459,
+    "by": "Maurizio Morandi",
+    "date": "October 2010"
+   },
+   "25": {
+    "value": 5.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "26": {
+    "value": 5.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "27": {
+    "value": 5.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "28": {
+    "value": 5.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "29": {
+    "value": 5.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "30": {
+    "value": 5.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "31": {
+    "value": 5.052425160257201,
+    "slack": 9.896140713827606e-05,
+    "by": "David Paterson",
+    "date": "September 2002"
+   },
+   "32": {
+    "value": 5.207106781186548,
+    "slack": 0.0,
+    "by": "David Paterson",
+    "date": "September 2002"
+   },
+   "33": {
+    "value": 5.290368607195533,
+    "slack": 9.451052866094045e-05,
+    "by": "Maurizio Morandi",
+    "date": "October 2010"
+   },
+   "34": {
+    "value": 5.414213562373095,
+    "slack": 0.0,
+    "by": "David Paterson",
+    "date": "September 2002"
+   },
+   "35": {
+    "value": 5.504380982453886,
+    "slack": 9.083672809495624e-07,
+    "by": "Ryan Chi and d/dx",
+    "date": "September 2026"
+   },
+   "36": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "37": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "38": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "39": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "40": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "41": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "42": {
+    "value": 6.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   },
+   "43": {
+    "value": 6.050454528380492,
+    "slack": 8.263785524675882e-05,
+    "by": "David Paterson",
+    "date": "September 2002"
+   },
+   "44": {
+    "value": 6.121320343559643,
+    "slack": 0.0,
+    "by": "David Paterson",
+    "date": "September 2002"
+   },
+   "45": {
+    "value": 6.248359784775522,
+    "slack": 8.002048786881488e-05,
+    "by": "David Paterson",
+    "date": "September 2002"
+   },
+   "46": {
+    "value": 6.306374552783873,
+    "slack": 7.928485130648255e-07,
+    "by": "Ryan Chi and d/dx",
+    "date": "September 2026"
+   },
+   "47": {
+    "value": 6.4299953343684475,
+    "slack": 7.776054937735921e-07,
+    "by": "Ryan Chi and d/dx",
+    "date": "September 2026"
+   },
+   "48": {
+    "value": 6.534039332602766,
+    "slack": 7.652233868782332e-07,
+    "by": "Ryan Chi and d/dx",
+    "date": "September 2026"
+   },
+   "49": {
+    "value": 7.0,
+    "slack": 0.0,
+    "by": "trivial",
+    "date": ""
+   }
+  }
+ }
+}
