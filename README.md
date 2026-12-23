@@ -1,5 +1,7 @@
 # Twenty tablecloths
 
+[![Check the coverings](https://github.com/rayhandestian/twenty-tablecloths/actions/workflows/check.yml/badge.svg)](https://github.com/rayhandestian/twenty-tablecloths/actions/workflows/check.yml)
+
 ![Three coverings drawn as gingham tablecloths: 12 cloths on a table 3.0158 wide, 20 on one 4.0025 wide and 30 on one 5.0089 wide](docs/hero.png)
 
 **Twenty 1 × 1 squares can cover a square bigger than 4 × 4.** The best published answer was 21.
