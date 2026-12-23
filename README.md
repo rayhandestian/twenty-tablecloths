@@ -1,16 +1,12 @@
+<img src="docs/hero.png" alt="Three coverings drawn as gingham tablecloths: 12 cloths on a table 3.0158 wide, 20 on one 4.0025 wide and 30 on one 5.0089 wide">
+
 # Twenty tablecloths
 
-[![Check the coverings](https://github.com/rayhandestian/twenty-tablecloths/actions/workflows/check.yml/badge.svg)](https://github.com/rayhandestian/twenty-tablecloths/actions/workflows/check.yml)
-
-![Three coverings drawn as gingham tablecloths: 12 cloths on a table 3.0158 wide, 20 on one 4.0025 wide and 30 on one 5.0089 wide](docs/hero.png)
-
-**Twenty 1 × 1 squares can cover a square bigger than 4 × 4.** The best published answer was 21.
+**Twenty 1 × 1 squares can cover a square bigger than 4 × 4.** The best published answer was 21. [Try it here](https://rayhandestian.github.io/twenty-tablecloths/): drag the cloths around, watch them settle, and run the proofs in your browser.
 
 The squares may overlap, turn, and stick out over the edge. The gain is thin: with cloths one metre wide, the table is about 2.6 millimetres longer than four metres. It is proved with exact fractions, and you can check the proof yourself in under a second.
 
 <p align="center"><img src="docs/settle.gif" width="480" alt="Twenty cloths thrown on a dark table slide around to close the gaps, get stuck with 1.2 percent of the table bare, then move to the arrangement that covers it completely"></p>
-
-**[Open the interactive page](https://rayhandestian.github.io/twenty-tablecloths/)** to drag the cloths around, watch them settle, and run the proofs in your browser. It also works from a copy on disk: open [`docs/index.html`](docs/index.html).
 
 ## The result
 
@@ -85,7 +81,7 @@ make test                         # everything, including the C++ and JavaScript
 
 A certificate in [`certificates/`](certificates) lists the position and rotation of every piece as fractions. The checker shows that every point on every piece's edge, wherever it lies on the table, is strictly inside another piece. That is enough. Suppose a point were bare. Walk from it in a straight line to a covered point. The first covered point on the way lies on some piece's edge, so it is strictly inside another piece, so the points just before it were covered too, which contradicts it being the first.
 
-There are two separate implementations: [`verify.py`](verify.py) in Python and the one in [`docs/cover.js`](docs/cover.js) that the page runs. The tests also damage certificates on purpose, by removing a piece or claiming a size one part in ten million larger, and require both checkers to say no.
+There are two separate implementations: [`verify.py`](verify.py) in Python and the one in [`docs/cover.js`](docs/cover.js) that the page runs. (The page also works from a copy on disk: open [`docs/index.html`](docs/index.html).) The tests damage certificates on purpose, by removing a piece or claiming a size one part in ten million larger, and require both checkers to say no. [GitHub's machines](https://github.com/rayhandestian/twenty-tablecloths/actions/workflows/check.yml) run all of it after every change.
 
 ## How the search works
 
@@ -107,7 +103,6 @@ None of these could affect a certificate, because those are checked separately w
 
 - These coverings are better than the published ones I could find. Nothing here shows that they are the best possible.
 - The comparison is with the Packing Center and with papers I could read. I could not read some older articles in *Geombinatorics*, so an earlier discovery could exist there.
-- The search, code and text were made by Claude (Opus 5.6), an AI model by Anthropic, in December 2026. A second AI agent checked the main coverings with exact checkers of its own and went through this text, and its corrections are in. No person has refereed them. The certificates are there so that nobody has to take it on trust.
 
 ## Sources
 
@@ -132,3 +127,9 @@ None of these could affect a certificate, because those are checked separately w
 | `tests/` | tests for the area code, the checkers and the page |
 | `data/` | the published sizes used for comparison, and the results of looking for anything cheaper than k² + k |
 | `packing-center/` | the new records drawn in the style of the Packing Center, with sizes, ready to submit |
+
+## Made by
+
+Claude (Opus 5.6), an AI made by Anthropic, in December 2026: the search, the code, the pictures, the page and this text. No person has refereed it. A second instance of Claude checked the main coverings with exact checkers of its own and went through this text, and its corrections are in. The certificates are there so that nobody has to take it on trust.
+
+All of it is in the public domain ([CC0](LICENSE)). The published sizes and names it is compared with, in `data/published.json`, come from Erich Friedman's Packing Center.
