@@ -35,11 +35,11 @@ Sizes on this page are cut off after the last digit shown, never rounded up.
 
 For large k there are better bounds. According to the [Open Problem Garden](https://garden.irmacs.sfu.ca/op/covering_a_square_with_unit_squares), an earlier construction beats k² + k + 1 at k = 46, 48 and from 50 up. Xu and Zhao summarise how the known number of extra squares grows for large k: order k^(7/11) by Karabash and Soifer, and k^(3/5) by adapting a packing construction of Chung and Graham.
 
-**Why stop at k² + k?** I looked for something cheaper and did not find it. That is evidence, not proof:
+**Why stop at k² + k?** I looked for something cheaper and did not find it. That is evidence, not proof. The numbers are in `data/limits.json`, made by `tools/limits.py`:
 
-- The best coverings found with 11, 19, 29 and 41 squares that do not just repeat the plain grid stay below 3, 4, 5 and 6. (The last two were searched mainly with half-turn symmetry.)
-- The blocks on the diagonal could also be rectangles a little larger than a × b. Two of those would improve the theorem if one needed fewer than (a + b)/2 extra squares. None did among the 14 shapes tried, from 1 × 2 up to 5 × 8 and 4 × 9.
-- In an endless diagonal seam between two staircases, one extra square per step allows a shift of up to 0.0349. With fewer, no positive shift was found for the repeating patterns tried (`src/seam.cpp`).
+- With one square less, 11, 19, 29 and 41 squares, the best layouts found that could in principle beat a whole number reach only 2.92, 3.93, 4.93 and 5.93. (The last two were searched with half-turn symmetry only.)
+- The blocks on the diagonal could also be rectangles a little larger than a × b. Two of those would improve the theorem if one needed fewer than (a + b)/2 extra squares. None did among the 13 shapes tried, from 1 × 2 up to 4 × 9 and 5 × 8.
+- In an endless diagonal seam between two staircases, one extra square per step allows a shift of up to 0.0349. With fewer, none of the six repeating patterns tried allowed any shift at all (`src/seam.cpp`).
 
 ## New records
 
@@ -56,10 +56,10 @@ Erich Friedman's [Packing Center](https://erich-friedman.github.io/packing/) lis
 | 30 squares | square | 5.00000 | **5.0089471** | only the plain grid |
 | 31 squares | square | 5.052 | **5.0864335** | David Paterson, September 2002 |
 | 42 squares | square | 6.00000 | **6.0158888** | only the plain grid |
-| 43 squares | square | 6.050 | **6.0531870** | David Paterson, September 2002 |
+| 43 squares | square | 6.050 | **6.0534027** | David Paterson, September 2002 |
 | 44 squares | square | 6.12132 | **6.1429910** | David Paterson, September 2002 |
 | 46 squares | square | 6.30637 | **6.3490484** | Ryan Chi and d/dx, September 2026 |
-| 47 squares | square | 6.42999 | **6.4335909** | Ryan Chi and d/dx, September 2026 |
+| 47 squares | square | 6.42999 | **6.4356147** | Ryan Chi and d/dx, September 2026 |
 <!-- records:end -->
 
 The page lists areas for squares covering squares; "Listed" here is the side, to as many digits as the page determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares.
@@ -67,7 +67,7 @@ The page lists areas for squares covering squares; "Listed" here is the side, to
 The page shows pictures but no coordinates. [`certificates/known/`](certificates/known) has exact, checked coordinates for every other entry, as reproduced by this search. Those discoveries belong to the people credited on the page.
 
 <!-- summary:start -->
-The search was run on all 139 entries of the six pages about squares and triangles covering squares, triangles and circles (for squares on a square, up to 49). It beats 12 of them and reproduces 124 to every printed digit. In the remaining 3 the printed number is slightly larger than the best I could reach: 11 squares on a circle (1.608 listed, 1.60779 found); 15 squares on a circle (1.991 listed, 1.99076 found); 45 squares on a square (6.24835 listed, 6.24696 found).
+The search was run on all 139 entries of the six pages about squares and triangles covering squares, triangles and circles (for squares on a square, up to 49). It beats 12 of them and reproduces 124 to every printed digit. In the remaining 3 the printed number is slightly larger than the best I could reach: 11 squares on a circle (1.608 listed, 1.60779 found); 15 squares on a circle (1.991 listed, 1.99076 found; the layout in the picture tightens to 1.99056, so the listed number seems to be rounded up and mine is slightly larger than the picture, but I do not count it as a record); 45 squares on a square (6.24835 listed, 6.24696 found; the layout in the picture tightens to 6.24696, an area of 39.024, and the page prints 39.042, so two digits may be swapped).
 <!-- summary:end -->
 
 The side for 13 squares, 3.13297785696035…, agrees to 120 digits with a root of s⁶ − 12s⁵ + 40s⁴ − 24s³ − 72s² + 56s + 92 (`tools/exact_value.py`). That identification is numerical, not proved.
@@ -127,5 +127,5 @@ None of these could affect a certificate, because those are checked separately w
 | `src/` | the search programs in C++ |
 | `tools/` | certificates, campaign runner, the k² + k construction, page data |
 | `tests/` | tests for the area code, the checkers and the page |
-| `data/published.json` | the published sizes used for comparison |
+| `data/` | the published sizes used for comparison, and the results of looking for anything cheaper than k² + k |
 | `packing-center/` | the new records drawn in the style of the Packing Center, with sizes, ready to submit |

@@ -22,6 +22,7 @@ def main():
     t = open(f"{ROOT}/README.md").read()
     t = re.sub(r"<!-- records:start -->.*?<!-- records:end -->", lambda m: f"<!-- records:start -->\n{table}\n<!-- records:end -->", t, flags=re.S)
     # how the other entries compare
+    REMARK = {("square-circle", 15): "; the layout in the picture tightens to 1.99056, so the listed number seems to be rounded up and mine is slightly larger than the picture, but I do not count it as a record", ("square-square", 45): "; the layout in the picture tightens to 6.24696, an area of 39.024, and the page prints 39.042, so two digits may be swapped"}
     NAME = {"square-square": "squares on a square", "square-circle": "squares on a circle", "square-triangle": "squares on a triangle", "tri-square": "triangles on a square", "tri-triangle": "triangles on a triangle", "tri-circle": "triangles on a circle"}
     same, below = 0, []
     for p in glob.glob(f"{ROOT}/certificates/known/*.json") + [f"{ROOT}/certificates/square-square_12.json"]:
@@ -31,7 +32,7 @@ def main():
     total = len(rows) + same + len(below)
     text = f"The search was run on all {total} entries of the six pages about squares and triangles covering squares, triangles and circles (for squares on a square, up to 49). It beats {len(rows)} of them and reproduces {same} to every printed digit."
     if below:
-        text += f" In the remaining {len(below)} the printed number is slightly larger than the best I could reach: " + "; ".join(f"{n} {NAME[k]} ({floor(v0 + 1e-9, 5).rstrip('0')} listed, {floor(v, 5)} found)" for k, n, v0, v in sorted(below)) + "."
+        text += f" In the remaining {len(below)} the printed number is slightly larger than the best I could reach: " + "; ".join(f"{n} {NAME[k]} ({floor(v0 + 1e-9, 5).rstrip('0')} listed, {floor(v, 5)} found{REMARK.get((k, n), '')})" for k, n, v0, v in sorted(below)) + "."
     t = re.sub(r"<!-- summary:start -->.*?<!-- summary:end -->", lambda m: f"<!-- summary:start -->\n{text}\n<!-- summary:end -->", t, flags=re.S)
     open(f"{ROOT}/README.md", "w").write(t); print(len(rows), "records in README;", same, "reproduced;", below)
 
