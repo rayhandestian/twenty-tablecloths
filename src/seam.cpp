@@ -145,6 +145,7 @@ struct Seam {
     SmallLP lp; std::vector<Row> R, R2; std::vector<D> d, y; D rho = 0.03, V = vertices(x.data(), 4 * rho, 2 * rho, R); int slow = 0;
     for (int it = 0; it < maxit && !R.empty(); it++) {
       D tau = lp.solve(R, n, rho, d), pred = tau - V;
+      if (tau < -1e8) break;
       if (pred < 1e-12) { rho *= 0.1; if (rho < 1e-10) break; V = vertices(x.data(), 4 * rho + 1e-12, 2 * rho + 1e-12, R); continue; }
       y = x; for (int i = 0; i < 3 * n; i++) y[i] += d[i];
       D V2 = vertices(y.data(), 4 * rho, 2 * rho, R2), ratio = (V2 - V) / pred;

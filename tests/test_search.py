@@ -12,7 +12,7 @@ CASES = [  # program, shape, container, n, start size, symmetry, seconds, known 
     ("search", 4, 4, 12, 3.01, "c4", 14, 3.0158888646, False, "12 squares, quarter-turn symmetry"),
     ("search", 4, 0, 4, 0.98, "d0", 3, 1.0, True, "4 squares on a circle (Green, proved)"),
     ("search", 3, 3, 6, 2.30, "d90", 4, 7 / 3, True, "6 triangles on a triangle (Cantrell)"),
-    ("evolve", 4, 4, 13, 3.12, "none", 12, 3.1329778570, True, "13 squares on a square (this repository)"),
+    ("evolve", 4, 4, 13, 3.12, "none", 14, 3.1329778570, True, "13 squares on a square (this repository)"),
     ("evolve", 3, 0, 6, 0.86, "none", 5, 0.8660254038, True, "6 triangles on a circle"),
 ]
 bad = 0

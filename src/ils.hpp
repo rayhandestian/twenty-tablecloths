@@ -29,6 +29,8 @@ template <int M> struct Search {
   std::string symName = "none";
   Sym S;
   int m = 0; // number of representatives
+  std::vector<D> tried; // sizes where the escape found nothing
+  D hopeful = 1e9; // sizes above this get the extra escape attempts, which are slow
   Search(int n_, Kind k, D t, uint64_t seed, std::string o, double mr) : n(n_), kind(k), known(t), r(seed), out(o), minReport(mr) { t0 = now(); }
 
   void report(const std::vector<D> &x, D s) {
@@ -80,10 +82,20 @@ template <int M> struct Search {
       if (round > 12) return 0;
     }
     if (!(size > 0)) return 0;
+    bool known_ = false; // the escape was tried on this optimum before
+    for (D t : tried) if (std::fabs(t - size) < 2e-9) known_ = true;
+    if (size > hopeful && !known_) { // worth a closer look: try to escape false standstills
+      Cover<M> now_(n, Container(kind, size));
+      Polisher<M> p(now_);
+      D next = p.sizeOf(std::min(polishSym(p, S, z, 30, 3e-3, 0, 5), 0.3 * now_.h)), f = next / size;
+      for (int i = 0; i < m; i++) { z[3 * i] *= f; if (S.type[i] == 0) z[3 * i + 1] *= f; }
+      if (next < size + 1e-9) { if (tried.size() < 64) tried.push_back(size); else tried[polishes % 64] = size; }
+      size = next;
+    }
     // The polish only watches gaps between nearby polygons. The area sees every hole.
     Cover<M> chk(n, Container(kind, size * (1 - 1e-8)));
     std::vector<D> x = full(z);
-    if (chk.eval(x.data(), nullptr) > 1e-10) { holes++; return 0; }
+    if (!(chk.eval(x.data(), nullptr) <= 1e-10)) { holes++; return 0; } // written so that NaN fails too
     if (openSides && (kind == SQUARE || kind == RECT) && M == 4 && blockedLine(x, size)) return 0;
     if (maxAligned < n) { // cap on squares parallel to the container, to keep the search off the plain grid
       int al = 0;
@@ -161,6 +173,7 @@ template <int M> struct Search {
     std::vector<D> cur, y, uq;
     while (now() - t0 < seconds) {
       chooseSym();
+      hopeful = 1e9;
       cur.assign(3 * m, 0); y = cur;
       D sc = 0;
       if (!pool.empty() && r.u() < 0.7) {
@@ -188,6 +201,7 @@ template <int M> struct Search {
         move(y, c, uq);
         D aim = sc * (1 + 0.012 * r.u() * r.u()), f = aim / sc;
         for (int i = 0; i < m; i++) { y[3 * i] *= f; if (S.type[i] == 0) y[3 * i + 1] *= f; }
+        hopeful = sb - 0.2 * T;
         D v = descend(y, aim, sc - 4 * T, 200);
         if (v > sb + 1e-9) { if (v > sb + 1e-6) fail = 0; sb = v; report(full(y), sb); } else fail++;
         if (v > sc - T * -std::log(r.u() + 1e-12) * 0.35) { cur = y; sc = v; } else S.fix = keep;

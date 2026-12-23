@@ -19,6 +19,7 @@ struct Row { // one linearised vertex
   D gx[3], gy[3], gt[3];
   D px, py;
   int line[3];
+  D cov;            // how much deeper some other polygon covers this point (negative: it does not)
 };
 
 // minimise -tau subject to tau - grad.d <= G, |d| <= rho (angles: |d| <= rho/0.7)
@@ -139,6 +140,7 @@ struct SmallLP {
       for (int i = 0; i < nb; i++) { yu[i] += ad * dyu[i]; yl[i] += ad * dyl[i]; }
     }
     d.assign(z.begin(), z.end() - 1);
+    for (D v : z) if (!std::isfinite(v)) { d.assign(3 * n, 0.0); return -1e9; } // no usable step
     D t = 1e9;
     for (int k = 0; k < m; k++) t = std::min(t, R[k].G - (Az(R[k], z) - z[N - 1]));
     return t;
@@ -179,23 +181,25 @@ template <int M> struct Polisher {
     const D reach = 2 * c.R + 0.12, reach2 = reach * reach;
     // `extra` <= tol marks a true vertex. Near misses within `margin` are kept as constraints:
     // a polygon only covers a point if all of its edges do, so a nearly tied edge matters too.
+    D cov = 0;
     auto ok = [&](D px, D py, D G, int i, int j, int k, D &extra) {
       D low = depthIn(i, px, py);
       if (j >= 0) low = std::min(low, depthIn(j, px, py));
       if (k >= 0) low = std::min(low, depthIn(k, px, py));
       if (low < G - tol - margin) return false;
-      extra = low < G - tol ? 1 : -1e9;
+      cov = -1e9;
       for (int q = 0; q < n; q++) if (q != i && q != j && q != k) {
         D dx = px - x[3 * q], dy = py - x[3 * q + 1];
         if (dx * dx + dy * dy > (c.R + 0.1) * (c.R + 0.1)) continue;
         D e = depthIn(q, px, py) - G;
         if (e > margin) return false;
-        extra = std::max(extra, e);
+        cov = std::max(cov, e);
       }
+      extra = low < G - tol ? 1 : cov;
       return true;
     };
     auto add = [&](D G, D px, D py, int cnt, const int *ln, const D *lam, D extra) {
-      Row r; r.G = G; r.cnt = cnt; r.px = px; r.py = py;
+      Row r; r.G = G; r.cnt = cnt; r.px = px; r.py = py; r.cov = cov;
       for (int e = 0; e < cnt; e++) {
         int a = ln[e], i = a / M;
         r.line[e] = a; r.poly[e] = i;
@@ -300,9 +304,36 @@ template <int M> struct Polisher {
     return true;
   }
 
+  // A point is covered as soon as ONE polygon covers it. Where another polygon covers a critical
+  // point just as well, the linear program asks for both, and can believe it is stuck. This
+  // step drops such demands: strictly redundant ones always, exact ties by the toss of a coin.
+  // The true value decides whether the step is kept, so nothing can go wrong by guessing.
+  static void relaxTies(std::vector<Row> &R, Rng &r, D keepTies) {
+    size_t k = 0;
+    for (size_t i = 0; i < R.size(); i++) if (R[i].cov < -1e-9 || (R[i].cov < 1e-9 && r.u() < keepTies)) R[k++] = R[i];
+    R.resize(k);
+  }
+
   // Maximise V from x. Returns V; x is updated. `quitBelow`: give up when the size this
   // could plausibly reach stays under it.
-  D run(std::vector<D> &x, int maxit = 60, D rho0 = 0.02, D quitBelow = 0) {
+  D run(std::vector<D> &x, int maxit = 60, D rho0 = 0.02, D quitBelow = 0, int escapes = 0) {
+    D V = climb(x, maxit, rho0, quitBelow);
+    static thread_local Rng coin(2026);
+    std::vector<Row> R; std::vector<D> d, y;
+    for (int t = 0; t < escapes; t++) {
+      static const D step[5] = {3e-3, 3e-4, 1e-3, 1e-2, 1e-4};
+      D rho = step[t % 5];
+      vertices(x.data(), 4 * rho, 2 * rho, R);
+      relaxTies(R, coin, t < 5 ? 0.0 : 0.5);
+      if (R.empty()) continue;
+      if (lp.solve(R, n, rho, d) < -1e8) continue;
+      y = x; for (int i = 0; i < 3 * n; i++) y[i] += d[i];
+      D V2 = climb(y, maxit, rho, 0);
+      if (V2 > V + 1e-10 && V2 < 1e8) { x = y; V = V2; t = -1; }
+    }
+    return V;
+  }
+  D climb(std::vector<D> &x, int maxit, D rho0, D quitBelow) {
     std::vector<Row> R, R2;
     std::vector<D> d, y;
     D rho = rho0;
@@ -311,6 +342,7 @@ template <int M> struct Polisher {
     for (int it = 0; it < maxit; it++) {
       if (R.empty()) break;
       D tau = lp.solve(R, n, rho, d);
+      if (tau < -1e8) break;
       D pred = tau - V;
       if (quitBelow > 0 && it >= 6 && sizeOf(V + 6 * std::max(pred, 0.0) + 1e-4) < quitBelow) break;
       if (pred < 1e-13) { rho *= 0.1; if (rho < 1e-11) break; V = vertices(x.data(), 4 * rho + 1e-12, 2 * rho + 1e-12, R); continue; }

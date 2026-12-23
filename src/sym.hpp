@@ -143,7 +143,7 @@ template <int M> D minimizeSym(const Cover<M> &c, const Sym &S, std::vector<D> &
 }
 
 // Max-min polish on the representatives (see polish.hpp)
-template <int M> D polishSym(Polisher<M> &P, const Sym &S, std::vector<D> &z, int maxit, D rho0, D quitBelow) {
+template <int M> D polishSym(Polisher<M> &P, const Sym &S, std::vector<D> &z, int maxit, D rho0, D quitBelow, int escapes = 0) {
   const int R = S.reps(), n = P.n;
   static thread_local std::vector<Row> rows, red, r2;
   std::vector<D> x(3 * n), y, d, xx(3 * n);
@@ -174,6 +174,7 @@ template <int M> D polishSym(Polisher<M> &P, const Sym &S, std::vector<D> &z, in
       if (!dup) red.push_back(w);
     }
   };
+  auto climb = [&](std::vector<D> &z, D rho0, D quitBelow) {
   D rho = rho0;
   S.expand(z.data(), x.data());
   D V = P.vertices(x.data(), 4 * rho, 2 * rho, rows);
@@ -182,6 +183,7 @@ template <int M> D polishSym(Polisher<M> &P, const Sym &S, std::vector<D> &z, in
     if (rows.empty()) break;
     reduce(rows);
     D tau = P.lp.solve(red, R, rho, d);
+    if (tau < -1e8) break;
     D pred = tau - V;
     if (quitBelow > 0 && it >= 6 && P.sizeOf(V + 6 * std::max(pred, 0.0) + 1e-4) < quitBelow) break;
     if (pred < 1e-13) { rho *= 0.1; if (rho < 1e-11) break; V = P.vertices(x.data(), 4 * rho + 1e-12, 2 * rho + 1e-12, rows); continue; }
@@ -199,4 +201,21 @@ template <int M> D polishSym(Polisher<M> &P, const Sym &S, std::vector<D> &z, in
     V = P.vertices(x.data(), 4 * rho + 1e-12, 2 * rho + 1e-12, rows);
   }
   return V;
+  };
+  D best = climb(z, rho0, quitBelow);
+  static thread_local Rng coin(2027);
+  for (int t = 0; t < escapes; t++) { // see Polisher::relaxTies
+    static const D step[5] = {3e-3, 3e-4, 1e-3, 1e-2, 1e-4};
+    D rho = step[t % 5];
+    S.expand(z.data(), x.data());
+    P.vertices(x.data(), 4 * rho, 2 * rho, rows);
+    Polisher<M>::relaxTies(rows, coin, t < 5 ? 0.0 : 0.5);
+    if (rows.empty()) continue;
+    reduce(rows);
+    if (P.lp.solve(red, R, rho, d) < -1e8) continue;
+    std::vector<D> w = z; for (int i = 0; i < 3 * R; i++) w[i] += d[i];
+    D V2 = climb(w, rho, 0);
+    if (V2 > best + 1e-10 && V2 < 1e8) { z = w; best = V2; t = -1; }
+  }
+  return best;
 }

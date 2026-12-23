@@ -80,6 +80,7 @@ template <int M> struct Evolve : Search<M> {
       this->move(y, c, uq);
       D aim = sc * (1 + 0.012 * r.u() * r.u()), f = aim / sc;
       for (int i = 0; i < m; i++) { y[3 * i] *= f; if (S.type[i] == 0) y[3 * i + 1] *= f; }
+      this->hopeful = s - 0.2 * T;
       D v = this->descend(y, aim, sc - 4 * T, 200);
       if (v > s + 1e-9) { s = v; z = y; if (v > s + 1e-6) fail = 0; } else fail++;
       if (v > sc - T * -std::log(r.u() + 1e-12) * 0.35) { cur = y; sc = v; }
@@ -100,6 +101,7 @@ template <int M> struct Evolve : Search<M> {
     long kids = 0;
     while (now() - this->t0 < seconds) {
       this->chooseSym();
+      this->hopeful = 1e9;
       pop.clear();
       size_t cap = 14 + r.i(12);
       std::vector<D> y(3 * m), uq;
@@ -125,6 +127,7 @@ template <int M> struct Evolve : Search<M> {
         std::vector<D> c;
         if (r.u() < 0.75) c = splice(pop[a].z, pop[b].z); else { c = pop[a].z; Cover<M> K(n, Container(kind, pop[a].s)); this->move(c, K, uq); if (r.u() < 0.5) this->move(c, K, uq); }
         D s0 = std::max(pop[a].s, pop[b].s) * r.u(1.0, 1.012);
+        this->hopeful = 0; for (auto &p : pop) this->hopeful = std::max(this->hopeful, p.s - 0.0004 * known);
         D v = this->descend(c, s0, 0, 250); kids++;
         if (v == 0) { stale++; continue; }
         D worst = 1e9; for (auto &p : pop) worst = std::min(worst, p.s);
