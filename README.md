@@ -23,17 +23,25 @@ Let Π(k) be the fewest unit squares that can cover a square of side a little mo
 
 Sizes on this page are cut off after the last digit shown, never rounded up.
 
-**For every k ≥ 3, k² + k unit squares can cover a square of side greater than k.**
+**For every k ≥ 3, k² + k unit squares can cover a square of side greater than k.** This takes the 12-square covering, which is not mine, and a step from each size to the next:
 
-*Proof.* Suppose A squares cover a square of side a + ε, and B squares cover one of side b + ε, for the same small ε > 0. Take a square of side a + b + ε. Put the first covering in its lower left corner and the second in its upper right corner. What is left is two a × b rectangles, which plain grids of 2ab squares fill exactly. So A + B + 2ab squares are enough. Written as A = a² + d(a) and B = b² + d(b), the total is (a + b)² + d(a) + d(b): the extra squares simply add up. The coverings with 12, 20 and 30 squares have d(3) = 3, d(4) = 4 and d(5) = 5, and all three work for ε = 0.0025. Every k ≥ 3 is a sum of 3s, 4s and 5s, so k² + k squares are enough. ∎
+**If N unit squares cover a square of side greater than k, then N + 2k + 2 cover one of side greater than k + 1.**
 
-`tools/compose.py` builds these coverings and checks them exactly, for example 600 squares for k = 24.
+<p align="center"><img src="docs/corner.png" width="300" alt="An old covering in the lower left, a row of three straight squares above it, a column of three at its right, and two squares in the corner, one straight and one turned. The turn is drawn much larger than it is."></p>
 
-**How much of this is new?** The coverings with 20 and 30 squares are, as far as I can find. The 12-square covering is not mine. On its own it already gives k² + k for every k ≥ 3 except 4, 5, 8 and 11, using the construction above and Friedman and Paterson's rule that two copies each of coverings for sides s and t cover side s + t. I have not seen that stated anywhere. The new coverings fill the four gaps.
+*Proof.* Say the N squares cover a square of side k + a, with 0 < a ≤ 1. Put it in the lower left corner of a square of side k + 1 + ε. Lay k straight squares along the top, starting at the left side, and k along the right, starting at the bottom. Both overlap the old covering as long as ε < a. What is left is in the upper right corner: a square of side 1 + ε, of which the old covering already has a × a. One straight square in its upper left corner leaves two strips of width ε, along the right and along the bottom. A single square covers both when it is turned by the angle θ with tan θ = a. It just fits for ε = (√(1 + a²) − 1) / (1 + a), which is greater than 0 and smaller than a. ∎
+
+From 12 squares for k = 3 this gives 12 + 8 = 20 for k = 4, 20 + 10 = 30 for k = 5, and so on, because k² + k + 2k + 2 = (k + 1)² + (k + 1). The step leaves less room each time: 0.00012 for k = 4 and 0.000000007 for k = 5.
+
+**Corner to corner** there is more room. Suppose A squares cover a square of side a + ε, and B squares cover one of side b + ε, for the same small ε > 0. Put them in opposite corners of a square of side a + b + ε. What is left is two a × b rectangles, which plain grids of 2ab squares fill exactly. Written as A = a² + d(a) and B = b² + d(b), the total is (a + b)² + d(a) + d(b): the extra squares simply add up. The coverings here with 12, 20 and 30 squares have d(3) = 3, d(4) = 4 and d(5) = 5, and all three work for ε = 0.0025. Every k ≥ 3 is a sum of 3s, 4s and 5s, so this gives k² + k again.
+
+`tools/compose.py` builds both kinds and checks them exactly, for example 600 squares for k = 24.
+
+**How much of this is new?** The coverings with 20 and 30 squares are, as far as I can find. The counts 20 and 30 are worth less than I first thought: they follow from Abdulfayyod Mukhamedov's 12-square covering by the step above. An earlier version of this page said that his covering misses k = 4, 5, 8 and 11 and that mine were needed there. That was wrong. The step is not my idea either. It is in the corner of a covering with 20 squares that was sent to me on 23 December 2026. I have not found the step or the bound k² + k stated anywhere, but it is short enough that it may well be known.
 
 For large k there are better bounds. According to the [Open Problem Garden](https://garden.irmacs.sfu.ca/op/covering_a_square_with_unit_squares), an earlier construction beats k² + k + 1 at k = 46, 48 and from 50 up. Xu and Zhao summarise how the known number of extra squares grows for large k: order k^(7/11) by Karabash and Soifer, and k^(3/5) by adapting a packing construction of Chung and Graham.
 
-**Why stop at k² + k?** I looked for something cheaper and did not find it. That is evidence, not proof. The numbers are in `data/limits.json`, made by `tools/limits.py`:
+**Why stop at k² + k?** I looked for something cheaper and did not find it. That is weak evidence, not proof: for 20 squares this search missed a covering larger than its own. The numbers are in `data/limits.json`, made by `tools/limits.py`:
 
 - With one square less, 11, 19, 29 and 41 squares, the best layouts found that could in principle beat a whole number reach only 2.92, 3.93, 4.93 and 5.93. (The last two were searched with half-turn symmetry only.)
 - The blocks on the diagonal could also be rectangles a little larger than a × b. Two of those would improve the theorem if one needed fewer than (a + b)/2 extra squares. None did among the 13 shapes tried, from 1 × 2 up to 4 × 9 and 5 × 8.
@@ -60,7 +68,7 @@ Erich Friedman's [Packing Center](https://erich-friedman.github.io/packing/) lis
 | 47 | 6.42999 | **6.4356147** | Ryan Chi and d/dx, September 2026 |
 <!-- records:end -->
 
-For these the page gives areas, so "listed side" is the square root, to as many digits as the printed area determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares.
+For these the page gives areas, so "listed side" is the square root, to as many digits as the printed area determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares. For 20 squares, the covering that was sent to me on 23 December 2026 is larger than the one in this table. It will be listed here with the name of whoever found it.
 
 The page shows pictures but no coordinates. [`certificates/known/`](certificates/known) has exact, checked coordinates for every other entry, as reproduced by this search. Those discoveries belong to the people credited on the page.
 
@@ -75,7 +83,8 @@ The side for 13 squares, 3.13297785696035…, agrees to 120 digits with a root o
 ```
 python3 verify.py certificates/square-square_20.json    # the headline alone, instantly
 python3 verify.py                 # all 139 certificates, exact arithmetic, standard library only
-python3 tools/compose.py 3 24     # build and check k² + k coverings
+python3 tools/compose.py 3 24     # build and check k² + k coverings, set corner to corner
+python3 tools/compose.py corner 8 # the same from 12 squares alone, by the step from k to k + 1
 make test                         # everything, including the C++ and JavaScript code
 ```
 
@@ -123,7 +132,7 @@ None of these could affect a certificate, because those are checked separately w
 | `verify.py` | the exact checker |
 | `docs/` | the interactive page, served by GitHub Pages, and the pictures above |
 | `src/` | the search programs in C++ |
-| `tools/` | certificates, campaign runner, the k² + k construction, page data |
+| `tools/` | certificates, campaign runner, the k² + k constructions, page data |
 | `tests/` | tests for the area code, the checkers and the page |
 | `data/` | the published sizes used for comparison, and the results of looking for anything cheaper than k² + k |
 | `packing-center/` | the new records drawn in the style of the Packing Center, with sizes, ready to submit |

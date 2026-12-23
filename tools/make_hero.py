@@ -1,5 +1,6 @@
 """Draw the still pictures with the page's own drawing code: docs/hero.png for the top of the
-README, and docs/card.png, which chats and social sites show with a link to the page."""
+README, docs/corner.png for the proof there, and docs/card.png, which chats and social sites
+show with a link to the page."""
 import asyncio, io, os
 from PIL import Image
 from playwright.async_api import async_playwright
@@ -23,11 +24,15 @@ document.body.innerHTML = `<div style="width:1280px;height:640px;background:#f6c
   <canvas id=c style="position:absolute;right:20px;top:8px;width:600px;height:600px"></canvas></div>`;
 draw(c, item(20));
 """
+CORNER = """
+document.body.innerHTML = '<div style="width:480px;height:480px;background:#2256a8"><canvas id=c style="width:480px;height:480px"></canvas></div>';
+Cloths.corner(c);
+"""
 async def main():
     async with async_playwright() as p:
         exe = os.environ.get("CHROME", "/usr/bin/google-chrome")
         b = await p.chromium.launch(executable_path=exe if os.path.exists(exe) else None, args=["--no-sandbox"])
-        for name, code, w, h, out in (("hero", HERO, 1200, 470, 1600), ("card", CARD, 1280, 640, 1280)):
+        for name, code, w, h, out in (("hero", HERO, 1200, 470, 1600), ("card", CARD, 1280, 640, 1280), ("corner", CORNER, 480, 480, 720)):
             pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             await pg.goto(f"file://{ROOT}/docs/index.html"); await pg.wait_for_timeout(1500)
             await pg.evaluate("document.fonts.ready.then(() => document.fonts.size)")

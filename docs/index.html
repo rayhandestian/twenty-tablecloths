@@ -76,8 +76,9 @@ canvas{display:block;width:100%;touch-action:pan-y}
 #k{width:100%;height:44px;accent-color:#ffd75e;margin:4px 0 0}
 #every label{font:20px/1.3 var(--sign);display:block;margin-top:24px}
 #ktext{font:20px/1.4 var(--sign);margin-top:6px;min-height:4.2em}
+.step{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:22px;align-items:center;margin-top:18px}.step p{margin:0}#corner{aspect-ratio:1}
 ol{padding-left:1.2em;margin:.9em 0 0;max-width:60ch}li{margin-top:.6em;padding-left:.2em}li::marker{font-family:var(--sign)}
-@media(max-width:820px){#every .in{grid-template-columns:minmax(0,1fr)}#every .pic{max-width:560px}}
+@media(max-width:820px){#every .in{grid-template-columns:minmax(0,1fr)}#every .pic{max-width:560px}}@media(max-width:480px){.step{grid-template-columns:minmax(0,1fr)}#corner{max-width:300px}}
 </style>
 <section id="every" class="band"><div class="in">
   <div class="pic"><canvas id="sizes" role="img" aria-label="A combined covering for the chosen table size"></canvas></div>
@@ -89,10 +90,15 @@ ol{padding-left:1.2em;margin:.9em 0 0;max-width:60ch}li{margin-top:.6em;padding-
     <p id="ktext"></p>
     <h3 style="margin-top:20px">Why it always works</h3>
     <ol>
-      <li>Three coverings do the hard part: 12 cloths beat 3&nbsp;×&nbsp;3, 20 beat 4&nbsp;×&nbsp;4 and 30 beat 5&nbsp;×&nbsp;5. The first was already known, and on its own it reaches every size except 4, 5, 8 and 11. The other two are new here and fill those gaps.</li>
-      <li>Set coverings corner to corner along the diagonal. What is left over is plain rectangles with whole-number sides, and straight cloths fill those exactly.</li>
-      <li>Every whole number from 3 up is a sum of 3s, 4s and 5s, so the diagonal reaches every table.</li>
+      <li>Start with 12 cloths, which beat 3&nbsp;×&nbsp;3. That covering is by Abdulfayyod Mukhamedov, listed in September 2026.</li>
+      <li>To reach the next size, add a row of straight cloths along the top, a column along the right, and two cloths in the corner where they meet.</li>
+      <li>From a <i>k</i>&nbsp;×&nbsp;<i>k</i> table that takes 2<i>k</i>&nbsp;+&nbsp;2 more cloths. So 12 become 20, then 30, then 42: always <i>k</i>²&nbsp;+&nbsp;<i>k</i>.</li>
     </ol>
+    <div class="step">
+      <canvas id="corner" role="img" aria-label="An old covering in the lower left, a row of three straight cloths above it, a column of three at its right, and two cloths in the corner, one straight and one turned"></canvas>
+      <p>The row and the column each end in a gap thinner than a thread. One cloth in the corner, turned a little, closes both. It can, because the old covering already reaches slightly past its own corner. The gaps and the turn are drawn much larger than they are.</p>
+    </div>
+    <p>Each step leaves less room than the one before. The big picture shows a roomier way: coverings of 12, 20 and 30 cloths set corner to corner, with straight cloths everywhere else.</p>
     <p>The two smallest tables really are exceptions. Three cloths for 1&nbsp;×&nbsp;1 and seven for 2&nbsp;×&nbsp;2 cannot be improved. For very large tables much better methods exist, where the extra cloths grow far more slowly than <i>k</i>.</p>
   </div>
 </div></section>
@@ -140,7 +146,7 @@ ol{padding-left:1.2em;margin:.9em 0 0;max-width:60ch}li{margin-top:.6em;padding-
   <h2>How they were found</h2>
   <div><h3>Shrink the gaps</h3><p>A program measures how much of the table is bare and slides and turns the cloths to reduce it, just as the button above does. It then tightens the result until the table cannot grow any further.</p></div>
   <div><h3>Breed the good ones</h3><p>It keeps a small population of coverings, joins part of one to part of another, and lets the child settle. One rule helped most: throw out any layout where a line across the table lies under straight cloths only, because that can never beat a whole number.</p></div>
-  <div><h3>Where this comes from</h3><p>Henry Dudeney asked about three tablecloths on a square table in his 1931 book, problem 219. Alexander Soifer posed the general question in 2005, and Erich Friedman and David Paterson surveyed it in 2006. The 12-cloth covering used above matches one by Abdulfayyod Mukhamedov, listed in September 2026.</p></div>
+  <div><h3>Where this comes from</h3><p>Henry Dudeney asked about three tablecloths on a square table in his 1931 book, problem 219. Alexander Soifer posed the general question in 2005, and Erich Friedman and David Paterson surveyed it in 2006. The 12-cloth covering used above matches one by Abdulfayyod Mukhamedov, listed in September 2026. The step from one size to the next is not mine: it is in the corner of a 20-cloth covering that was sent to me on 23 December 2026.</p></div>
   <div><h3>What is not claimed</h3><p>These coverings are better than the published ones. Nothing here shows that they are the best possible. The search and the write-up are by Claude, an AI model made by Anthropic, and no person has refereed them.</p></div>
 </div></section>
 

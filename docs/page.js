@@ -55,7 +55,8 @@
     // the table: bare wood first, then white linen where any cloth lies, then the weaves on top of each other
     g.fillStyle = INK; g.beginPath(); tablePath(g, V, container, size); g.fill();
     g.save(); g.beginPath(); tablePath(g, V, container, size); g.clip();
-    g.fillStyle = '#fff'; for (let i = 0; i < n; i++) { g.beginPath(); piece(i); g.fill(); }
+    g.fillStyle = '#fff'; if (o.sheet) { const [u, v, w] = o.sheet; g.fillRect(V.X(u), V.Y(v + w), w * V.px, w * V.px); }
+    for (let i = 0; i < n; i++) { g.beginPath(); piece(i); g.fill(); }
     g.globalCompositeOperation = 'multiply'; for (let i = 0; i < n; i++) lay(i); g.restore();
     g.strokeStyle = o.edge || INK; g.lineWidth = Math.max(1.5, V.px / 42); g.lineJoin = 'miter'; g.beginPath(); tablePath(g, V, container, size); g.stroke();
     if (o.held >= 0) { g.strokeStyle = INK; g.lineWidth = Math.max(2, V.px / 30); g.beginPath(); piece(o.held); g.stroke(); }
@@ -167,6 +168,19 @@
   }
   slider.oninput = sizes;
 
+  // from one size to the next: a row, a column and two cloths in the corner. a says how far the
+  // old covering reaches past k; the real one (0.0159 for k = 3) would be too small to see.
+  function corner(cv, k = 3, a = 0.45) {
+    const t = Math.atan(a), c = Math.cos(t), s = Math.sin(t), e = (1 - c) / (c + s), T = k + 1 + e, o = -T / 2, x = [];
+    for (let i = 0; i < k; i++) x.push(o + i + 0.5, o + k + e + 0.5, 0, o + k + e + 0.5, o + i + 0.5, 0);
+    x.push(o + k + 0.5, o + k + e + 0.5, 0);
+    const w = ((1 + e) * s - (1 + e - a) * c) / 2, h = ((1 + e) * c + e * s) / 2;
+    x.push(o + T + w * c - h * s, o + k + w * s + h * c, t);
+    const V = draw(cv, 'square', 'square', T, Float64Array.from(x), dyes('square', x), { edge: '#fff', over: 0.42, sheet: [o, o, k + a] }), g = cv.getContext('2d');
+    g.strokeStyle = INK; g.lineWidth = Math.max(1.5, V.px / 40); g.strokeRect(V.X(o), V.Y(o + k + a), (k + a) * V.px, (k + a) * V.px);
+    g.fillStyle = INK; g.textAlign = 'center'; g.font = `${V.px * 0.36}px ${css('--sign')}`; g.fillText('the old covering', V.X(o + k / 2), V.Y(o + k / 2) + V.px * 0.12);
+  }
+
   // ---- records -------------------------------------------------------------------------------
   const news = items.map((c, i) => ({ c, i })).filter(({ c }) => c.old);
   $('grid').innerHTML = news.map(({ c, i }) => `<button type="button" data-i="${i}"><canvas></canvas><b>${cloths(c)}, ${TABLE[c.container]} table</b><span>${side(c)[0].toUpperCase() + side(c).slice(1)} ${cutTo(c.s, 5)}, up from ${c.old.value}</span><span>${c.note ? c.note : c.old.by === 'trivial' ? 'Nothing better than a plain grid was listed' : `Before: ${c.old.by}, ${c.old.date}`}</span></button>`).join('');
@@ -182,7 +196,7 @@
     $('verdict').textContent = good === items.length ? `All ${good} coverings are proved, using exact fractions only.` : `${items.length - good} of ${items.length} coverings failed the check.`; e.target.disabled = false;
   };
 
-  choose(Math.max(0, items.findIndex(c => c.shape === 'square' && c.container === 'square' && c.n === 20))); sizes(); thumbs();
-  window.Cloths = { draw, dyes, items }; // used by tools/make_hero.py
-  const ro = new ResizeObserver(() => { redraw(); sizes(); thumbs(); }); ro.observe(document.body);
+  choose(Math.max(0, items.findIndex(c => c.shape === 'square' && c.container === 'square' && c.n === 20))); sizes(); thumbs(); corner($('corner')); document.fonts.ready.then(() => corner($('corner')));
+  window.Cloths = { draw, dyes, items, corner }; // used by tools/make_hero.py
+  const ro = new ResizeObserver(() => { redraw(); sizes(); thumbs(); corner($('corner')); }); ro.observe(document.body);
 }
