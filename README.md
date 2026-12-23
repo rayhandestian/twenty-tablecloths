@@ -87,11 +87,18 @@ There are two separate implementations: [`verify.py`](verify.py) in Python and t
 ## How the search works
 
 1. **Shrink the gaps.** For pieces at given positions, the uncovered area and its gradient come from the exposed parts of their edges (`src/cover.hpp`). Minimising it takes a few milliseconds for 20 squares.
-2. **Tighten.** From there, a sequence of small linear programs pushes the table's size up to a true local optimum, typically in a handful of steps and to about 12 digits (`src/polish.hpp`).
+2. **Tighten.** From there, a sequence of small linear programs pushes the table's size up until nothing nearby is better, typically in a handful of steps and to about 12 digits (`src/polish.hpp`).
 3. **Breed.** A small population of coverings is kept. A child takes one part from one parent and the rest from another, then goes through steps 1 and 2 (`src/evolve.cpp`). Rotational and mirror symmetry can be imposed to shrink the search (`src/sym.hpp`).
 4. **Skip hopeless layouts.** If some line across the table is covered by k straight squares alone, the table cannot be longer than k. Discarding those layouts turned the 20-square covering from a lucky find into one that turns up from scratch, usually within a couple of minutes.
 
-Two bugs along the way produced coverings that were too good to be true, and both are now covered by tests. When an edge lies almost exactly along another, two separately rounded crossing points can disagree enough to hide a real gap. And the tightening step only watches gaps between neighbouring pieces, so one large hole could slip through. Reproducing known optimal values, and never beating them, is what exposed both.
+Four mistakes along the way, each now covered by a test:
+
+- When an edge lies almost exactly along another, two separately rounded crossing points can disagree enough to hide a real gap. The first version "proved" that three squares cover more than the known optimum.
+- The tightening step only watches gaps between neighbouring pieces, so one large hole could slip through. Every result now also has to pass the area test.
+- Where two pieces can each close the same gap, the tightening step insisted on both and could stop too early. The independent check found this, with a better covering of a circle by 17 triangles than mine. Fixing it improved several entries.
+- A check written as "reject if the area is too large" lets through a result that is not a number. It now reads "accept only if the area is small enough".
+
+None of these could affect a certificate, because those are checked separately with exact fractions.
 
 ## What is not claimed
 

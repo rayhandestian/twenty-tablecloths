@@ -30,6 +30,7 @@ test: all $(BIN)/test_energy $(BIN)/test_polish
 	$(BIN)/test_energy
 	python3 tests/test_aligned.py $(BIN)/libcover.so
 	$(BIN)/test_polish
+	python3 tests/test_escape.py
 	python3 tests/test_search.py
 
 clean:
