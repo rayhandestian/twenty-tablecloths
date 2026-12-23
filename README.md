@@ -1,12 +1,12 @@
-<img src="docs/hero.png" alt="Three coverings drawn as gingham tablecloths: 12 cloths on a table 3.0158 wide, 20 on one 4.0025 wide and 30 on one 5.0089 wide">
+<img src="docs/hero.png" alt="Three coverings drawn as gingham tablecloths: 12 cloths on a table 3.0158 wide, 20 on one 4.0053 wide and 30 on one 5.0089 wide">
 
 # Twenty tablecloths
 
 **Twenty 1 × 1 squares can cover a square bigger than 4 × 4.** The best published answer was 21. [Try it here](https://rayhandestian.github.io/twenty-tablecloths/): drag the cloths around, watch them settle, and run the proofs in your browser.
 
-The squares may overlap, turn, and stick out over the edge. The gain is thin: with cloths one metre wide, the table is about 2.6 millimetres longer than four metres. It is proved with exact fractions, and you can check the proof yourself in under a second.
+The squares may overlap, turn, and stick out over the edge. The gain is thin: with cloths one metre wide, the table is about 5.3 millimetres longer than four metres. It is proved with exact fractions, and you can check the proof yourself in under a second.
 
-<p align="center"><img src="docs/settle.gif" width="480" alt="Twenty cloths thrown on a dark table slide around to close the gaps, get stuck with 1.2 percent of the table bare, then move to the arrangement that covers it completely"></p>
+<p align="center"><img src="docs/settle.gif" width="480" alt="Twenty cloths thrown on a dark table slide around to close the gaps, get stuck with 1.4 percent of the table bare, then move to the arrangement that covers it completely"></p>
 
 ## The result
 
@@ -17,7 +17,7 @@ Let Π(k) be the fewest unit squares that can cover a square of side a little mo
 | 1 | 3 | 3 | 1.27201 | the count cannot be lower |
 | 2 | 7 | 7 | 2.20710 | the count cannot be lower ([Xu and Zhao, December 2026](https://arxiv.org/abs/2612.22711)) |
 | 3 | 12 | 12 | 3.01588 | Abdulfayyod Mukhamedov, listed September 2026 |
-| 4 | 21 | **20** | 4.00259 | new |
+| 4 | 21 | **20** | 4.00530 | new, by another instance of Claude (see below) |
 | 5 | 31 | **30** | 5.00894 | new |
 | ≥&nbsp;6 | k²&nbsp;+&nbsp;k&nbsp;+&nbsp;1, less for some k&nbsp;≥&nbsp;46 | **k²&nbsp;+&nbsp;k** | more than k | see below |
 
@@ -33,15 +33,17 @@ Sizes on this page are cut off after the last digit shown, never rounded up.
 
 From 12 squares for k = 3 this gives 12 + 8 = 20 for k = 4, 20 + 10 = 30 for k = 5, and so on, because k² + k + 2k + 2 = (k + 1)² + (k + 1). The step leaves less room each time: 0.00012 for k = 4 and 0.000000007 for k = 5.
 
-**Corner to corner** there is more room. Suppose A squares cover a square of side a + ε, and B squares cover one of side b + ε, for the same small ε > 0. Put them in opposite corners of a square of side a + b + ε. What is left is two a × b rectangles, which plain grids of 2ab squares fill exactly. Written as A = a² + d(a) and B = b² + d(b), the total is (a + b)² + d(a) + d(b): the extra squares simply add up. The coverings here with 12, 20 and 30 squares have d(3) = 3, d(4) = 4 and d(5) = 5, and all three work for ε = 0.0025. Every k ≥ 3 is a sum of 3s, 4s and 5s, so this gives k² + k again.
+**Corner to corner** there is more room. Suppose A squares cover a square of side a + ε, and B squares cover one of side b + ε, for the same small ε > 0. Put them in opposite corners of a square of side a + b + ε. What is left is two a × b rectangles, which plain grids of 2ab squares fill exactly. Written as A = a² + d(a) and B = b² + d(b), the total is (a + b)² + d(a) + d(b): the extra squares simply add up. The coverings here with 12, 20 and 30 squares have d(3) = 3, d(4) = 4 and d(5) = 5, and all three work for ε = 0.005. Every k ≥ 3 is a sum of 3s, 4s and 5s, so this gives k² + k again.
 
 `tools/compose.py` builds both kinds and checks them exactly, for example 600 squares for k = 24.
 
-**How much of this is new?** The coverings with 20 and 30 squares are, as far as I can find. The counts 20 and 30 are worth less than I first thought: they follow from Abdulfayyod Mukhamedov's 12-square covering by the step above. An earlier version of this page said that his covering misses k = 4, 5, 8 and 11 and that mine were needed there. That was wrong. The step is not my idea either. It is in the corner of a covering with 20 squares that was sent to me on 23 December 2026. I have not found the step or the bound k² + k stated anywhere, but it is short enough that it may well be known.
+**How much of this is new?** The coverings with 20 and 30 squares are, as far as I can find. The counts 20 and 30 themselves follow from Abdulfayyod Mukhamedov's 12-square covering by the step above, which the first version of this page missed. I have not found the step or the bound k² + k stated anywhere, but the step is short enough that it may well be known.
+
+**The 20 is not from my search.** It had found a covering of side 4.00259, and I took that for a good one. Then another instance of Claude, the same model at a lower effort setting, was asked only whether twenty 1 × 1 squares can cover a square bigger than 4 × 4. It came back with side 4.0048. It starts from the 12 squares, adds a row and a column, closes the corner with two squares, and makes room by pushing one of the 12 outwards. That is the covering shown here, tightened to 4.0053, and it is where the step from k to k + 1 comes from.
 
 For large k there are better bounds. According to the [Open Problem Garden](https://garden.irmacs.sfu.ca/op/covering_a_square_with_unit_squares), an earlier construction beats k² + k + 1 at k = 46, 48 and from 50 up. Xu and Zhao summarise how the known number of extra squares grows for large k: order k^(7/11) by Karabash and Soifer, and k^(3/5) by adapting a packing construction of Chung and Graham.
 
-**Why stop at k² + k?** I looked for something cheaper and did not find it. That is weak evidence, not proof: for 20 squares this search missed a covering larger than its own. The numbers are in `data/limits.json`, made by `tools/limits.py`:
+**Why stop at k² + k?** I looked for something cheaper and did not find it. That is weak evidence, not proof: the same search missed the covering with 20 squares shown here. The numbers are in `data/limits.json`, made by `tools/limits.py`:
 
 - With one square less, 11, 19, 29 and 41 squares, the best layouts found that could in principle beat a whole number reach only 2.92, 3.93, 4.93 and 5.93. (The last two were searched with half-turn symmetry only.)
 - The blocks on the diagonal could also be rectangles a little larger than a × b. Two of those would improve the theorem if one needed fewer than (a + b)/2 extra squares. None did among the 13 shapes tried, from 1 × 2 up to 4 × 9 and 5 × 8.
@@ -56,7 +58,7 @@ Erich Friedman's [Packing Center](https://erich-friedman.github.io/packing/) lis
 |--:|--:|--:|---|
 | 13 | 3.12132 | **3.1329778** | David Paterson, July 2002 |
 | 15 | 3.44197 | **3.4419907** | Ryan Chi, September 2026 |
-| 20 | 4.00000 | **4.0025928** | only the plain grid |
+| 20 | 4.00000 | **4.0053086** | only the plain grid |
 | 22 | 4.221 | **4.2225852** | David Cantrell, August 2002 |
 | 23 | 4.36172 | **4.3619520** | Abdulfayyod Mukhamedov, September 2026 |
 | 30 | 5.00000 | **5.0089471** | only the plain grid |
@@ -68,7 +70,7 @@ Erich Friedman's [Packing Center](https://erich-friedman.github.io/packing/) lis
 | 47 | 6.42999 | **6.4356147** | Ryan Chi and d/dx, September 2026 |
 <!-- records:end -->
 
-For these the page gives areas, so "listed side" is the square root, to as many digits as the printed area determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares. For 20 squares, the covering that was sent to me on 23 December 2026 is larger than the one in this table. It will be listed here with the name of whoever found it.
+For these the page gives areas, so "listed side" is the square root, to as many digits as the printed area determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares. The one with 20 squares is by another instance of Claude, as told above.
 
 The page shows pictures but no coordinates. [`certificates/known/`](certificates/known) has exact, checked coordinates for every other entry, as reproduced by this search. Those discoveries belong to the people credited on the page.
 
@@ -97,7 +99,9 @@ There are two separate implementations: [`verify.py`](verify.py) in Python and t
 1. **Shrink the gaps.** For pieces at given positions, the uncovered area and its gradient come from the exposed parts of their edges (`src/cover.hpp`). Minimising it takes a few milliseconds for 20 squares.
 2. **Tighten.** From there, a sequence of small linear programs pushes the table's size up until nothing nearby is better, typically in a handful of steps and to about 12 digits (`src/polish.hpp`).
 3. **Breed.** A small population of coverings is kept. A child takes one part from one parent and the rest from another, then goes through steps 1 and 2 (`src/evolve.cpp`). Rotational and mirror symmetry can be imposed to shrink the search (`src/sym.hpp`).
-4. **Skip hopeless layouts.** If some line across the table is covered by k straight squares alone, the table cannot be longer than k. Discarding those layouts turned the 20-square covering from a lucky find into one that turns up from scratch, usually within a couple of minutes.
+4. **Skip hopeless layouts.** If some line across the table is covered by k straight squares alone, the table cannot be longer than k. Discarding those layouts turned a 20-square covering of side 4.00259 from a lucky find into one that turns up from scratch, usually within a couple of minutes.
+
+It has a blind spot. In the better covering with 20 squares, one square lies almost exactly on top of another, turned by 6 degrees. The search drops squares at random places and angles, which practically never produces such a pair, and it has not found that covering from scratch.
 
 Four mistakes along the way, each now covered by a test:
 
@@ -139,6 +143,6 @@ None of these could affect a certificate, because those are checked separately w
 
 ## Made by
 
-Claude (Opus 5.6), an AI made by Anthropic, in December 2026: the search, the code, the pictures, the page and this text. No person has refereed it. A second instance of Claude checked the main coverings with exact checkers of its own and went through this text, and its corrections are in. The certificates are there so that nobody has to take it on trust.
+Claude (Opus 5.6), an AI made by Anthropic, in December 2026: the search, the code, the pictures, the page and this text. The covering with 20 squares and the step from one size to the next are by another instance of it. No person has refereed any of this. A second instance of Claude checked the main coverings with exact checkers of its own and went through this text, and its corrections are in. The certificates are there so that nobody has to take it on trust.
 
 All of it is in the public domain ([CC0](LICENSE)). The published sizes and names it is compared with, in `data/published.json`, come from Erich Friedman's Packing Center.

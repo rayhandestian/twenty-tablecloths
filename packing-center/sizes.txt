@@ -3,7 +3,7 @@ Compared with the page as of 22 December 2026. Decimals are cut off, not rounded
 
 scs13.gif   n = 13   A = 9.81555+   side = 3.13297+   (listed: A = 9.74264+, David Paterson)
 scs15.gif   n = 15   A = 11.84730+   side = 3.44199+   (listed: A = 11.84721+, Ryan Chi)
-scs20.gif   n = 20   A = 16.02074+   side = 4.00259+   (listed: A = 16.00000+, trivial grid, no picture)
+scs20.gif   n = 20   A = 16.04249+   side = 4.00530+   (listed: A = 16.00000+, trivial grid, no picture)
 scs22.gif   n = 22   A = 17.83022+   side = 4.22258+   (listed: A = 17.82100+, David Cantrell)
 scs23.gif   n = 23   A = 19.02662+   side = 4.36195+   (listed: A = 19.02461+, Abdulfayyod Mukhamedov)
 scs30.gif   n = 30   A = 25.08955+   side = 5.00894+   (listed: A = 25.00000+, trivial grid, no picture)

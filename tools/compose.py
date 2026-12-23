@@ -24,7 +24,7 @@ rectangles covered by plain grids. In total A + B + 2ab squares. Writing A = a^2
 combined covering uses (a+b)^2 + d(a) + d(b).
 
   The certificates for 12, 20 and 30 squares give d(3) <= 3, d(4) <= 4, d(5) <= 5, and every
-  k >= 3 is a sum of 3s, 4s and 5s, so d(k) <= k again, now with room of 0.0025 or more.
+  k >= 3 is a sum of 3s, 4s and 5s, so d(k) <= k again, now with room of 0.005 or more.
 """
 import json, math, os, sys, time
 from fractions import Fraction as F

@@ -19,7 +19,7 @@ JS = """
   const to = [...Array(n).keys()], d = (i, j) => (x[3*i] - c.x[3*j]) ** 2 + (x[3*i+1] - c.x[3*j+1]) ** 2;
   for (let p = 0, go = true; go && p < 60; p++) { go = false; for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) if (d(i, to[j]) + d(j, to[i]) < d(i, to[i]) + d(j, to[j]) - 1e-12) { [to[i], to[j]] = [to[j], to[i]]; go = true; } }
   const P = Math.PI / 2, T = 20;
-  for (let k = 1; k <= T; k++) { const t = k / T, f = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, y = Float64Array.from(stuck); for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) { let e = c.x[3 * to[i] + q] - stuck[3 * i + q]; if (q === 2) e -= P * Math.round(e / P); y[3 * i + q] = stuck[3 * i + q] + f * e; } frames.push(shot(y, k < T ? bare(Cover.area('square', 'square', c.s * (1 - 2e-9), y)) : 'Covered: 20 cloths, table 4.0025 wide')); }
+  for (let k = 1; k <= T; k++) { const t = k / T, f = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, y = Float64Array.from(stuck); for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) { let e = c.x[3 * to[i] + q] - stuck[3 * i + q]; if (q === 2) e -= P * Math.round(e / P); y[3 * i + q] = stuck[3 * i + q] + f * e; } frames.push(shot(y, k < T ? bare(Cover.area('square', 'square', c.s * (1 - 2e-9), y)) : `Covered: 20 cloths, table ${(Math.floor(c.s * 1e4) / 1e4).toFixed(4)} wide`)); }
   for (let k = 0; k < 26; k++) frames.push(frames[frames.length - 1]);
   return [frames, r.E / area];
 }

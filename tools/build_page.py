@@ -10,6 +10,7 @@ for p in sorted(glob.glob(f"{ROOT}/certificates/*.json")):
     c = json.load(open(p)); r = PUB[KEY[c["shape"], c["container"]]]["records"].get(str(c["n"]))
     if r and float(F(c["size"])) > r["value"] + r["slack"]: c["old"] = {"value": listed(r), "by": r["by"], "date": r["date"]}
     if (c["shape"], c["container"], c["n"]) == ("square", "square", 42): c["note"] = "Two copies of the 12-cloth covering by Abdulfayyod Mukhamedov, and 18 straight cloths"
+    if (c["shape"], c["container"], c["n"]) == ("square", "square", 20): c["note"] = "By another instance of Claude. Nothing better than a plain grid was listed"
     out.append(c)
 order = ["square-square", "square-circle", "square-triangle", "tri-square", "tri-triangle", "tri-circle"]
 out.sort(key=lambda c: (order.index(KEY[c["shape"], c["container"]]), c["n"]))
