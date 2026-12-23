@@ -23,7 +23,7 @@ Let Π(k) be the fewest unit squares that can cover a square of side a little mo
 | 3 | 12 | 12 | 3.01588 | Abdulfayyod Mukhamedov, listed September 2026 |
 | 4 | 21 | **20** | 4.00259 | new |
 | 5 | 31 | **30** | 5.00894 | new |
-| 6 and up | k² + k + 1, less for some k ≥ 46 | **k² + k** | more than k | see below |
+| ≥&nbsp;6 | k²&nbsp;+&nbsp;k&nbsp;+&nbsp;1, less for some k&nbsp;≥&nbsp;46 | **k²&nbsp;+&nbsp;k** | more than k | see below |
 
 Sizes on this page are cut off after the last digit shown, never rounded up.
 
@@ -45,26 +45,26 @@ For large k there are better bounds. According to the [Open Problem Garden](http
 
 ## New records
 
-Erich Friedman's [Packing Center](https://erich-friedman.github.io/packing/) lists the best known coverings of squares, triangles and circles by unit squares and triangles. These are larger than the entries listed there on 22 December 2026 (commit `f3fc987` of the site).
+Erich Friedman's [Packing Center](https://erich-friedman.github.io/packing/) lists the best known coverings of squares, triangles and circles by unit squares and triangles. These coverings of a square by unit squares are larger than the entries listed there on 22 December 2026 (commit `f3fc987` of the site).
 
 <!-- records:start -->
-| Pieces | Covering a | Listed | New side or radius | Listed entry by |
-|---|---|--:|--:|---|
-| 13 squares | square | 3.12132 | **3.1329778** | David Paterson, July 2002 |
-| 15 squares | square | 3.44197 | **3.4419907** | Ryan Chi, September 2026 |
-| 20 squares | square | 4.00000 | **4.0025928** | only the plain grid |
-| 22 squares | square | 4.221 | **4.2225852** | David Cantrell, August 2002 |
-| 23 squares | square | 4.36172 | **4.3619520** | Abdulfayyod Mukhamedov, September 2026 |
-| 30 squares | square | 5.00000 | **5.0089471** | only the plain grid |
-| 31 squares | square | 5.052 | **5.0864335** | David Paterson, September 2002 |
-| 42 squares | square | 6.00000 | **6.0158888** | only the plain grid |
-| 43 squares | square | 6.050 | **6.0534027** | David Paterson, September 2002 |
-| 44 squares | square | 6.12132 | **6.1429910** | David Paterson, September 2002 |
-| 46 squares | square | 6.30637 | **6.3490484** | Ryan Chi and d/dx, September 2026 |
-| 47 squares | square | 6.42999 | **6.4356147** | Ryan Chi and d/dx, September 2026 |
+| Squares | Listed side | New side | Listed entry by |
+|--:|--:|--:|---|
+| 13 | 3.12132 | **3.1329778** | David Paterson, July 2002 |
+| 15 | 3.44197 | **3.4419907** | Ryan Chi, September 2026 |
+| 20 | 4.00000 | **4.0025928** | only the plain grid |
+| 22 | 4.221 | **4.2225852** | David Cantrell, August 2002 |
+| 23 | 4.36172 | **4.3619520** | Abdulfayyod Mukhamedov, September 2026 |
+| 30 | 5.00000 | **5.0089471** | only the plain grid |
+| 31 | 5.052 | **5.0864335** | David Paterson, September 2002 |
+| 42 | 6.00000 | **6.0158888** | only the plain grid |
+| 43 | 6.050 | **6.0534027** | David Paterson, September 2002 |
+| 44 | 6.12132 | **6.1429910** | David Paterson, September 2002 |
+| 46 | 6.30637 | **6.3490484** | Ryan Chi and d/dx, September 2026 |
+| 47 | 6.42999 | **6.4356147** | Ryan Chi and d/dx, September 2026 |
 <!-- records:end -->
 
-The page lists areas for squares covering squares; "Listed" here is the side, to as many digits as the page determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares.
+For these the page gives areas, so "listed side" is the square root, to as many digits as the printed area determines. A new size counts as a record only if it is larger than anything the printed decimals allow. The covering with 42 squares is two copies of Mukhamedov's 12-square covering and 18 straight squares.
 
 The page shows pictures but no coordinates. [`certificates/known/`](certificates/known) has exact, checked coordinates for every other entry, as reproduced by this search. Those discoveries belong to the people credited on the page.
 
