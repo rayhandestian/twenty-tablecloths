@@ -11,5 +11,5 @@ scs31.gif   n = 31   A = 25.87180+   side = 5.08643+   (listed: A = 25.52700+, D
 scs42.gif   n = 42   A = 36.19091+   side = 6.01588+   (listed: A = 36.00000+, trivial grid, no picture)
 scs43.gif   n = 43   A = 36.64107+   side = 6.05318+   (listed: A = 36.60800+, David Paterson)
 scs44.gif   n = 44   A = 37.73633+   side = 6.14299+   (listed: A = 37.47056+, David Paterson)
-scs46.gif   n = 46   A = 40.30990+   side = 6.34900+   (listed: A = 39.77036+, Ryan Chi and d/dx)
-scs47.gif   n = 47   A = 41.35736+   side = 6.43096+   (listed: A = 41.34484+, Ryan Chi and d/dx)
+scs46.gif   n = 46   A = 40.31041+   side = 6.34904+   (listed: A = 39.77036+, Ryan Chi and d/dx)
+scs47.gif   n = 47   A = 41.39109+   side = 6.43359+   (listed: A = 41.34484+, Ryan Chi and d/dx)

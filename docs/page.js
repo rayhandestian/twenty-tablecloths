@@ -169,7 +169,7 @@
 
   // ---- records -------------------------------------------------------------------------------
   const news = items.map((c, i) => ({ c, i })).filter(({ c }) => c.old);
-  $('grid').innerHTML = news.map(({ c, i }) => `<button type="button" data-i="${i}"><canvas></canvas><b>${cloths(c)}, ${TABLE[c.container]} table</b><span>${side(c)[0].toUpperCase() + side(c).slice(1)} ${cutTo(c.s, 5)}, up from ${cutTo(c.old.value, 5)}</span><span>${c.old.by === 'trivial' ? 'Nothing better than a plain grid was listed' : `Before: ${c.old.by}, ${c.old.date}`}</span></button>`).join('');
+  $('grid').innerHTML = news.map(({ c, i }) => `<button type="button" data-i="${i}"><canvas></canvas><b>${cloths(c)}, ${TABLE[c.container]} table</b><span>${side(c)[0].toUpperCase() + side(c).slice(1)} ${cutTo(c.s, 5)}, up from ${c.old.value}</span><span>${c.note ? c.note : c.old.by === 'trivial' ? 'Nothing better than a plain grid was listed' : `Before: ${c.old.by}, ${c.old.date}`}</span></button>`).join('');
   $('grid').onclick = e => { const b = e.target.closest('button'); if (b) choose(+b.dataset.i, true); };
   const thumbs = () => $('grid').querySelectorAll('button').forEach(b => { const c = items[+b.dataset.i]; draw(b.firstElementChild, c.shape, c.container, c.s, c.x, dyes(c.shape, c.x), { over: c.over }); });
 

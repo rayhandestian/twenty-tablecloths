@@ -4,15 +4,35 @@ from fractions import Fraction as F
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PUB = json.load(open(f"{ROOT}/data/published.json"))
 KEY = {("square", "square"): "square-square", ("square", "circle"): "square-circle", ("square", "triangle"): "square-triangle", ("triangle", "square"): "tri-square", ("triangle", "triangle"): "tri-triangle", ("triangle", "circle"): "tri-circle"}
 def floor(v, d): return f"{math.floor(F(v) * 10 ** d) / 10 ** d:.{d}f}"
-rows = []
-for p in glob.glob(f"{ROOT}/certificates/*.json"):
-    c = json.load(open(p)); r = PUB[KEY[c["shape"], c["container"]]]["records"].get(str(c["n"])); s = F(c["size"])
-    if not r or float(s) <= r["value"] + r["slack"]: continue
-    what = "radius" if c["container"] == "circle" else "side"
-    by = "only the plain grid" if r["by"] == "trivial" else f"{r['by']}, {r['date']}"
-    rows.append((list(KEY.values()).index(KEY[c["shape"], c["container"]]), c["n"], f"| {c['n']} {c['shape']}s | {c['container']} | {floor(r['value'], 5)} | **{floor(s, 7)}** | {by} |"))
-rows.sort()
-table = "| Pieces | Covering a | Listed | New side or radius | Listed entry by |\n|---|---|--:|--:|---|\n" + "\n".join(r[2] for r in rows)
-t = open(f"{ROOT}/README.md").read()
-t = re.sub(r"<!-- records:start -->.*?<!-- records:end -->", lambda m: f"<!-- records:start -->\n{table}\n<!-- records:end -->", t, flags=re.S)
-open(f"{ROOT}/README.md", "w").write(t); print(len(rows), "records in README")
+def listed(r):
+    """The listed side, to as many digits as the printed decimals determine."""
+    d = 5
+    while d > 1 and floor(r["value"] + 1e-9, d) != floor(r["value"] + r["slack"] * 0.999, d) and r["slack"] > 0: d -= 1
+    return floor(r["value"] + 1e-9, d)
+def main():
+    rows = []
+    for p in glob.glob(f"{ROOT}/certificates/*.json"):
+        c = json.load(open(p)); r = PUB[KEY[c["shape"], c["container"]]]["records"].get(str(c["n"])); s = F(c["size"])
+        if not r or float(s) <= r["value"] + r["slack"]: continue
+        what = "radius" if c["container"] == "circle" else "side"
+        by = "only the plain grid" if r["by"] == "trivial" else f"{r['by']}, {r['date']}"
+        rows.append((list(KEY.values()).index(KEY[c["shape"], c["container"]]), c["n"], f"| {c['n']} {c['shape']}s | {c['container']} | {listed(r)} | **{floor(s, 7)}** | {by} |"))
+    rows.sort()
+    table = "| Pieces | Covering a | Listed | New side or radius | Listed entry by |\n|---|---|--:|--:|---|\n" + "\n".join(r[2] for r in rows)
+    t = open(f"{ROOT}/README.md").read()
+    t = re.sub(r"<!-- records:start -->.*?<!-- records:end -->", lambda m: f"<!-- records:start -->\n{table}\n<!-- records:end -->", t, flags=re.S)
+    # how the other entries compare
+    NAME = {"square-square": "squares on a square", "square-circle": "squares on a circle", "square-triangle": "squares on a triangle", "tri-square": "triangles on a square", "tri-triangle": "triangles on a triangle", "tri-circle": "triangles on a circle"}
+    same, below = 0, []
+    for p in glob.glob(f"{ROOT}/certificates/known/*.json") + [f"{ROOT}/certificates/square-square_12.json"]:
+        c = json.load(open(p)); k = KEY[c["shape"], c["container"]]; r = PUB[k]["records"][str(c["n"])]; v = float(F(c["size"]))
+        if v >= r["value"] - 2e-6: same += 1
+        else: below.append((k, c["n"], r["value"], v))
+    total = len(rows) + same + len(below)
+    text = f"The search was run on all {total} entries of the six pages about squares and triangles covering squares, triangles and circles (for squares on a square, up to 49). It beats {len(rows)} of them and reproduces {same} to every printed digit."
+    if below:
+        text += f" In the remaining {len(below)} the printed number is slightly larger than the best I could reach: " + "; ".join(f"{n} {NAME[k]} ({floor(v0 + 1e-9, 5).rstrip('0')} listed, {floor(v, 5)} found)" for k, n, v0, v in sorted(below)) + "."
+    t = re.sub(r"<!-- summary:start -->.*?<!-- summary:end -->", lambda m: f"<!-- summary:start -->\n{text}\n<!-- summary:end -->", t, flags=re.S)
+    open(f"{ROOT}/README.md", "w").write(t); print(len(rows), "records in README;", same, "reproduced;", below)
+
+if __name__ == "__main__": main()

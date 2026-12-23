@@ -1,6 +1,6 @@
 """Find the exact size of a locally optimal covering.
 
-  exact_value.py table:n [digits] [max degree]
+  exact_value.py table:n [digits] [max degree]      (needs `make`, numpy, scipy, mpmath, python-flint)
 
 At a local optimum the critical gaps are closed: three edge lines meet in a point (or two on the
 container's boundary, or one at a corner). Together with the balance condition (a positive
@@ -9,7 +9,8 @@ method solves it to many digits, and lattice reduction finds the integer polynom
 size is a root of. The polynomial is identified numerically, not proved; the certificates do
 not depend on it.
 """
-import os, subprocess, sys
+import json, math, os, subprocess, sys
+from fractions import Fraction as F
 import numpy as np
 from mpmath import mp, mpf, cos, sin, pi, sqrt
 from scipy.optimize import linprog
@@ -35,8 +36,16 @@ class Dual:
         for k, w in o.g.items(): g[k] = g.get(k, 0) + w * s.v
         return Dual(s.v * o.v, g)
     __rmul__ = __mul__
+def start(table, n):
+    """The covering to refine: the best one in runs/ if there is one, otherwise the certificate."""
+    p = f"{ROOT}/runs/{table}_{n}.txt"
+    if os.path.exists(p): return max((l for l in open(p) if len(l.split()) == 4 + 3 * n), key=lambda l: float(l.split()[3]))
+    name = f"{table}_{n:02d}.json"; q = f"{ROOT}/certificates/{name}"
+    c = json.load(open(q if os.path.exists(q) else f"{ROOT}/certificates/known/{name}")); f = 1 + 1e-9  # undo the shrinking
+    x = [v for a, b, u in c["pieces"] for v in (float(F(a)) * f, float(F(b)) * f, 2 * math.atan(float(F(u))))]
+    return " ".join(map(repr, [*CODE[table], n, float(F(c["size"])) * f, *x]))
 def solve(table, n, digits=120):
-    line = max((l for l in open(f"{ROOT}/runs/{table}_{n}.txt") if len(l.split()) == 4 + 3 * n), key=lambda l: float(l.split()[3]))
+    line = start(table, n)
     out = subprocess.run([os.environ.get("ACTIVE", f"{ROOT}/build/active")], input=line, capture_output=True, text=True).stdout.splitlines()
     head = out[0].split(); M, K, s0 = int(head[1]), int(head[2]), float(head[4]); x0 = list(map(float, head[5:]))
     rows = []

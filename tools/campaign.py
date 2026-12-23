@@ -2,6 +2,8 @@
 
   campaign.py <hours> table:n,n-n,... [table:...]
 
+PATIENCE=<factor> in the environment lengthens the first run of every task.
+
 Results go to runs/<table>_<n>.txt (one covering per line). Time per task is logged in
 runs/log.jsonl. Entries where we trail the published size get the most time.
 Run `make` first. Two engines: evolve (cut-and-splice) and search (single walker, also with mirror symmetry).
@@ -9,7 +11,7 @@ Run `make` first. Two engines: evolve (cut-and-splice) and search (single walker
 import json, os, random, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = json.load(open(f"{ROOT}/data/published.json"))
-SYMS = {"square-square": "c2 c4 d45 d0", "square-triangle": "d90 c3", "square-circle": "d0 c2 c3 c4 c5 c6 c7 c8", "tri-square": "c2 d45 d0 c4", "tri-triangle": "c3 d90", "tri-circle": "d0 c3 c2 c4 c5 c6 c7 c8"}
+SYMS = {"square-square": "c2 c4 d45 d0", "square-triangle": "d90 c3", "square-circle": "d0 c2 c3 c4 c5", "tri-square": "c2 d45 d0 c4", "tri-triangle": "c3 d90", "tri-circle": "d0 c3 c2 c5 c6"}
 BIN = os.environ.get("BIN", f"{ROOT}/build")
 def allowed(table, n, mode):
     if mode[0] != "c": return True
@@ -67,7 +69,7 @@ def main():
                         need = (n / 12) ** 1.6 * (2.0 if (eng, mode) == ("evolve", "none") else 1.0) * (0.5 if eng == "search" and n > 18 else 1.0)
                         cand.append((s / (w * need), random.random(), t, n, eng, mode))
             _, _, t, n, eng, mode = min(cand)
-            s = spent.get((t, n, eng, mode), 0); base = 25 if eng == "evolve" else 10
+            s = spent.get((t, n, eng, mode), 0); base = (25 if eng == "evolve" else 10) * float(os.environ.get("PATIENCE", "1"))
             sec = int(min(420, max(base, s * 0.8) * max(1, (n / 16) ** 1.3)))
             b = best_of(t, n); v = published(t, n)[0]; known = max(b, v) or guess(t, n)
             env = dict(os.environ)

@@ -1,12 +1,15 @@
 """Write docs/data.js from the certificates and the published sizes."""
-import glob, json, os
+import glob, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fractions import Fraction as F
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PUB = json.load(open(f"{ROOT}/data/published.json"))
 KEY = {("square", "square"): "square-square", ("square", "triangle"): "square-triangle", ("square", "circle"): "square-circle", ("triangle", "square"): "tri-square", ("triangle", "triangle"): "tri-triangle", ("triangle", "circle"): "tri-circle"}
+from build_readme import listed
 out = []
 for p in sorted(glob.glob(f"{ROOT}/certificates/*.json")):
     c = json.load(open(p)); r = PUB[KEY[c["shape"], c["container"]]]["records"].get(str(c["n"]))
-    if r and float(F(c["size"])) > r["value"] + r["slack"]: c["old"] = {"value": round(r["value"], 6), "by": r["by"], "date": r["date"]}
+    if r and float(F(c["size"])) > r["value"] + r["slack"]: c["old"] = {"value": listed(r), "by": r["by"], "date": r["date"]}
+    if (c["shape"], c["container"], c["n"]) == ("square", "square", 42): c["note"] = "Two copies of the 12-cloth covering by Abdulfayyod Mukhamedov, and 18 straight cloths"
     out.append(c)
 order = ["square-square", "square-circle", "square-triangle", "tri-square", "tri-triangle", "tri-circle"]
 out.sort(key=lambda c: (order.index(KEY[c["shape"], c["container"]]), c["n"]))
