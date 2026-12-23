@@ -8,7 +8,7 @@ The squares may overlap, turn, and stick out over the edge. The gain is thin: wi
 
 <p align="center"><img src="docs/settle.gif" width="480" alt="Twenty cloths thrown on a dark table slide around to close the gaps, get stuck with 1.2 percent of the table bare, then move to the arrangement that covers it completely"></p>
 
-Open [`docs/index.html`](docs/index.html) in a browser to drag the cloths around, watch them settle, and run the proofs.
+**[Open the interactive page](https://rayhandestian.github.io/twenty-tablecloths/)** to drag the cloths around, watch them settle, and run the proofs in your browser. It also works from a copy on disk: open [`docs/index.html`](docs/index.html).
 
 ## The result
 
@@ -75,6 +75,7 @@ The side for 13 squares, 3.13297785696035…, agrees to 120 digits with a root o
 ## Check it
 
 ```
+python3 verify.py certificates/square-square_20.json    # the headline alone, instantly
 python3 verify.py                 # all 139 certificates, exact arithmetic, standard library only
 python3 tools/compose.py 3 24     # build and check k² + k coverings
 make test                         # everything, including the C++ and JavaScript code
@@ -123,7 +124,7 @@ None of these could affect a certificate, because those are checked separately w
 |---|---|
 | `certificates/` | one exact covering per file: the new records, the 12-square building block, and `known/` for all other entries |
 | `verify.py` | the exact checker |
-| `docs/` | the interactive page (works from disk, or with GitHub Pages set to the `docs` folder) and the pictures above |
+| `docs/` | the interactive page, served by GitHub Pages, and the pictures above |
 | `src/` | the search programs in C++ |
 | `tools/` | certificates, campaign runner, the k² + k construction, page data |
 | `tests/` | tests for the area code, the checkers and the page |
