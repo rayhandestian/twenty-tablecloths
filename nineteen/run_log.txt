@@ -1,0 +1,43 @@
+Python 3.13.18
+cases: 18 cases cover all 4096 combinations of 12 class counts
+case 2: {'sum<0.5': [0, 0], 'dist<1.25': [5, 19], 'sum<1.5': [5, 19]}
+   72965 points, total 36536214510160 > 19 x 1922958658429 (ratio 19.00000): PROVED in 153 s | small tilts: 17472 exact ranges, heaviest 1922831916387 = 0.999934 cap, t 94 s | VERIFIED: every open unit square catches at most 1922958658429. sweeps 26884, t 149 s
+case 5: {'sum<0.5': [1, 19], 'dist<2': [0, 14], 'sum<1.75': [0, 4]}
+   81989 points, total 36501561702880 > 19 x 1921134826467 (ratio 19.00000): PROVED in 175 s | small tilts: 17472 exact ranges, heaviest 1920249374402 = 0.999539 cap, t 110 s | VERIFIED: every open unit square catches at most 1921134826467. sweeps 26786, t 175 s
+case 9: {'sum<0.5': [0, 0], 'dist<1.25': [0, 4], 'max<1.25': [0, 6], 'dist<1.5': [0, 6]}
+   77077 points, total 36508583686400 > 19 x 1921504404547 (ratio 19.00000): PROVED in 165 s | small tilts: 17472 exact ranges, heaviest 1920309178142 = 0.999378 cap, t 95 s | VERIFIED: every open unit square catches at most 1921504404547. sweeps 26786, t 165 s
+case 10: {'sum<0.5': [0, 0], 'dist<1.25': [0, 4], 'max<1.25': [0, 6], 'dist<1.5': [7, 19]}
+   74725 points, total 36495455234960 > 19 x 1920813433418 (ratio 19.00000): PROVED in 164 s | small tilts: 17472 exact ranges, heaviest 1920158618002 = 0.999659 cap, t 100 s | VERIFIED: every open unit square catches at most 1920813433418. sweeps 26788, t 164 s
+case 11: {'sum<0.5': [0, 0], 'dist<1.25': [0, 4], 'max<1.25': [7, 19], 'sum<1.75': [0, 4]}
+   88545 points, total 36557914791520 > 19 x 1924100778501 (ratio 19.00000): PROVED in 124 s | small tilts: 3680 exact ranges, heaviest 1922851372898 = 0.999351 cap, t 24 s | VERIFIED: every open unit square catches at most 1924100778501. sweeps 16460, t 121 s
+case 12: {'sum<0.5': [0, 0], 'dist<1.25': [0, 4], 'max<1.25': [7, 19], 'sum<1.75': [5, 19]}
+   80589 points, total 36493426762320 > 19 x 1920706671701 (ratio 19.00000): PROVED in 172 s | small tilts: 17472 exact ranges, heaviest 1919497895201 = 0.999371 cap, t 106 s | VERIFIED: every open unit square catches at most 1920706671701. sweeps 26804, t 172 s
+case 13: {'sum<0.5': [0, 0], 'dist<1.25': [5, 19], 'sum<1.5': [0, 4], 'max<0.75': [3, 19], 'dist<1.5': [0, 6]}
+   72461 points, total 36498060647280 > 19 x 1920950560383 (ratio 19.00000): PROVED in 149 s | small tilts: 17472 exact ranges, heaviest 1919598978998 = 0.999296 cap, t 93 s | VERIFIED: every open unit square catches at most 1920950560383. sweeps 26786, t 148 s
+case 14: {'sum<0.5': [0, 0], 'dist<1.25': [5, 19], 'sum<1.5': [0, 4], 'max<0.75': [3, 19], 'dist<1.5': [7, 19]}
+   77469 points, total 36497832273680 > 19 x 1920938540719 (ratio 19.00000): PROVED in 168 s | small tilts: 17472 exact ranges, heaviest 1919959406141 = 0.999490 cap, t 100 s | VERIFIED: every open unit square catches at most 1920938540719. sweeps 26788, t 168 s
+case 15: {'sum<0.5': [0, 0], 'dist<1.25': [5, 19], 'sum<1.5': [0, 4], 'max<0.75': [0, 2], 'dist<0.5': [0, 0]}
+   80765 points, total 36548792536640 > 19 x 1923620659823 (ratio 19.00000): PROVED in 154 s | small tilts: 17472 exact ranges, heaviest 1922308448911 = 0.999318 cap, t 103 s | VERIFIED: every open unit square catches at most 1923620659823. sweeps 26788, t 154 s
+case 17: {'sum<0.5': [0, 0], 'dist<1.25': [5, 19], 'sum<1.5': [0, 4], 'max<0.75': [0, 2], 'dist<0.5': [1, 19], 'dist<1.5': [0, 6]}
+   76209 points, total 36546285725040 > 19 x 1923488722370 (ratio 19.00000): PROVED in 137 s | small tilts: 17472 exact ranges, heaviest 1922088194736 = 0.999272 cap, t 85 s | VERIFIED: every open unit square catches at most 1923488722370. sweeps 26790, t 136 s
+case 18: {'sum<0.5': [0, 0], 'dist<1.25': [5, 19], 'sum<1.5': [0, 4], 'max<0.75': [0, 2], 'dist<0.5': [1, 19], 'dist<1.5': [7, 19]}
+   76821 points, total 36500482110160 > 19 x 1921078005797 (ratio 19.00000): PROVED in 129 s | small tilts: 17472 exact ranges, heaviest 1920182386935 = 0.999534 cap, t 79 s | VERIFIED: every open unit square catches at most 1921078005797. sweeps 26786, t 128 s
+case 19: {'sum<0.5': [1, 19], 'dist<2': [0, 14], 'sum<1.75': [5, 19], 'max<1.125': [7, 19], 'dist<0.75': [0, 1]}
+   78032 points, total 36574995853520 > 19 x 1924999781764 (ratio 19.00000): PROVED in 171 s | small tilts: 17472 exact ranges, heaviest 1922928488613 = 0.998924 cap, t 90 s | VERIFIED: every open unit square catches at most 1924999781764. sweeps 26786, t 170 s
+case 20: {'sum<0.5': [1, 19], 'dist<2': [0, 14], 'sum<1.75': [5, 19], 'max<1.125': [7, 19], 'dist<0.75': [2, 19]}
+   80297 points, total 36547953270240 > 19 x 1923576487907 (ratio 19.00000): PROVED in 155 s | small tilts: 17472 exact ranges, heaviest 1922764769028 = 0.999578 cap, t 93 s | VERIFIED: every open unit square catches at most 1923576487907. sweeps 26788, t 155 s
+case 21: {'sum<0.5': [1, 19], 'dist<2': [0, 14], 'sum<1.75': [5, 19], 'max<1.125': [0, 6], 'sum<2.75': [0, 14]}
+   79165 points, total 36500294422640 > 19 x 1921068127507 (ratio 19.00000): PROVED in 150 s | small tilts: 17472 exact ranges, heaviest 1919875957905 = 0.999379 cap, t 89 s | VERIFIED: every open unit square catches at most 1921068127507. sweeps 26786, t 150 s
+case 22: {'sum<0.5': [1, 19], 'dist<2': [0, 14], 'sum<1.75': [5, 19], 'max<1.125': [0, 6], 'sum<2.75': [15, 19]}
+   67625 points, total 36503440440960 > 19 x 1921233707418 (ratio 19.00000): PROVED in 124 s | small tilts: 17472 exact ranges, heaviest 1919923367040 = 0.999318 cap, t 78 s | VERIFIED: every open unit square catches at most 1921233707418. sweeps 26786, t 124 s
+case 23: {'sum<0.5': [1, 19], 'dist<2': [15, 19], 'dist<1.5': [0, 6]}
+   61033 points, total 36491344699680 > 19 x 1920597089456 (ratio 19.00000): PROVED in 102 s | small tilts: 17472 exact ranges, heaviest 1920064277909 = 0.999723 cap, t 64 s | VERIFIED: every open unit square catches at most 1920597089456. sweeps 26802, t 102 s
+case 25: {'sum<0.5': [1, 19], 'dist<2': [15, 19], 'dist<1.5': [7, 19], 'dist<1.25': [0, 4]}
+   72164 points, total 36507121579680 > 19 x 1921427451562 (ratio 19.00000): PROVED in 137 s | small tilts: 17472 exact ranges, heaviest 1919259412557 = 0.998872 cap, t 83 s | VERIFIED: every open unit square catches at most 1921427451562. sweeps 26786, t 136 s
+case 26: {'sum<0.5': [1, 19], 'dist<2': [15, 19], 'dist<1.5': [7, 19], 'dist<1.25': [5, 19]}
+   66301 points, total 36493802143920 > 19 x 1920726428627 (ratio 19.00000): PROVED in 155 s | small tilts: 17472 exact ranges, heaviest 1920051724314 = 0.999649 cap, t 102 s | VERIFIED: every open unit square catches at most 1920726428627. sweeps 26804, t 155 s
+ALL CHECKED CASES PROVED
+
+real	44m46.315s
+user	88m56.718s
+sys	0m1.188s

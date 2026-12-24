@@ -1,3 +1,7 @@
 build/
 runs/
 __pycache__/
+nineteen/recheck
+nineteen/checker
+nineteen/test_sweeps
+nineteen/case_*.txt

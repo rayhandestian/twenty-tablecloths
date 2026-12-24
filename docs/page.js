@@ -181,6 +181,52 @@
     g.fillStyle = INK; g.textAlign = 'center'; g.font = `${V.px * 0.36}px ${css('--sign')}`; g.fillText('the old covering', V.X(o + k / 2), V.Y(o + k / 2) + V.px * 0.12);
   }
 
+  // ---- crumbs: why fewer cannot do it ----------------------------------------------------------
+  // CRUMBS holds weighted points on a 3 x 3 table. No open unit square catches more than CRUMBS.cap.
+  const pan = $('crumbs'), weigh = $('weigh'), C3 = CRUMBS.points.map(([a, b, w]) => ({ x: a / CRUMBS.grid - CRUMBS.side / 2, y: b / CRUMBS.grid - CRUMBS.side / 2, w }));
+  const heavy = C3.reduce((s, c) => s + c.w, 0), fmt = v => v.toLocaleString('en-US');
+  let one = [0.62, 0.31, 0.4], climb = 0, record = 0;
+  const under = ([a, b, t], { x, y }) => { const c = Math.cos(t), s = Math.sin(t), u = c * (x - a) + s * (y - b), v = c * (y - b) - s * (x - a); return Math.abs(u) < 0.5 && Math.abs(v) < 0.5; }; // strictly inside
+  const caught = p => C3.reduce((s, c) => under(p, c) ? s + c.w : s, 0);
+  function crumbs() {
+    const V = view(pan, 'square', CRUMBS.side, 0.5), g = pan.getContext('2d'), n = caught(one), b = Math.max(6, Math.round(V.px)), weave = cloth('square', DYE[0], b);
+    const lay = () => { g.save(); g.translate(V.X(one[0]), V.Y(one[1])); g.rotate(-one[2]); g.scale(V.px / b, V.px / b); g.drawImage(weave, -weave.width / 2, -weave.height / 2); g.restore(); };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, pan.width, pan.height);
+    g.save(); g.beginPath(); g.rect(0, 0, pan.width, pan.height); tablePath(g, V, 'square', CRUMBS.side); g.clip('evenodd'); g.globalAlpha = 0.6; lay(); g.restore();
+    g.fillStyle = INK; g.beginPath(); tablePath(g, V, 'square', CRUMBS.side); g.fill();
+    g.save(); g.beginPath(); tablePath(g, V, 'square', CRUMBS.side); g.clip(); lay(); g.restore();
+    for (const c of C3) { const r = V.px * 0.0009 * Math.sqrt(c.w) + 0.6, u = under(one, c); g.fillStyle = u ? css('--red') : css('--field'); g.beginPath(); g.arc(V.X(c.x), V.Y(c.y), r, 0, 7); g.fill(); }
+    record = Math.max(record, n);
+    weigh.textContent = `This cloth catches ${fmt(n)}. Your best so far is ${fmt(record)}, and the limit is ${fmt(CRUMBS.cap)}.`;
+  }
+  function start() { cancelAnimationFrame(climb); climb = 0; one = [2.2 * Math.random() - 1.1, 2.2 * Math.random() - 1.1, 1.57 * Math.random()]; crumbs(); }
+  function ascend() { // random small moves, kept when they catch at least as much
+    cancelAnimationFrame(climb); let h = 0.25, n = caught(one), idle = 0;
+    const tick = () => {
+      for (let k = 0; k < 40; k++) { const p = one.map(v => v + h * (Math.random() + Math.random() - 1)), m = caught(p); if (m >= n) { if (m > n) idle = 0; n = m; one = p; } if (++idle > 160) { h *= 0.6; idle = 0; } }
+      if (h > 4e-4) { if (calm.matches) return tick(); crumbs(); climb = requestAnimationFrame(tick); } else { climb = 0; crumbs(); }
+    }; tick();
+  }
+  $('climb').onclick = ascend; $('elsewhere').onclick = start;
+  {
+    let mode = '', last = null; const at = e => { const r = pan.getBoundingClientRect(); return view(pan, 'square', CRUMBS.side, 0.5).back(e.clientX - r.left, e.clientY - r.top); };
+    pan.onpointerdown = e => {
+      const p = at(e), d = Math.hypot(p[0] - one[0], p[1] - one[1]); if (d > 0.75) return;
+      cancelAnimationFrame(climb); e.preventDefault(); pan.setPointerCapture(e.pointerId); pan.classList.add('held'); last = p; mode = d > 0.5 ? 'turn' : 'move';
+    };
+    pan.onpointermove = e => {
+      if (!mode) return; const p = at(e);
+      if (mode === 'move') { one[0] += p[0] - last[0]; one[1] += p[1] - last[1]; } else one[2] += Math.atan2(p[1] - one[1], p[0] - one[0]) - Math.atan2(last[1] - one[1], last[0] - one[0]);
+      last = p; crumbs();
+    };
+    pan.onpointerup = pan.onpointercancel = () => { mode = ''; pan.classList.remove('held'); };
+    pan.onkeydown = e => {
+      const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key], h = e.shiftKey ? 0.004 : 0.03;
+      if (move) { one[0] += h * move[0]; one[1] += h * move[1]; } else if (',.<>'.includes(e.key)) one[2] += (',<'.includes(e.key) ? 1.5 : -1.5) * h; else return;
+      cancelAnimationFrame(climb); e.preventDefault(); crumbs();
+    };
+  }
+
   // ---- records -------------------------------------------------------------------------------
   const news = items.map((c, i) => ({ c, i })).filter(({ c }) => c.old);
   $('grid').innerHTML = news.map(({ c, i }) => `<button type="button" data-i="${i}"><canvas></canvas><b>${cloths(c)}, ${TABLE[c.container]} table</b><span>${side(c)[0].toUpperCase() + side(c).slice(1)} ${cutTo(c.s, 5)}, up from ${c.old.value}</span><span>${c.note ? c.note : c.old.by === 'trivial' ? 'Nothing better than a plain grid was listed' : `Before: ${c.old.by}, ${c.old.date}`}</span></button>`).join('');
@@ -196,7 +242,7 @@
     $('verdict').textContent = good === items.length ? `All ${good} coverings are proved, using exact fractions only.` : `${items.length - good} of ${items.length} coverings failed the check.`; e.target.disabled = false;
   };
 
-  choose(Math.max(0, items.findIndex(c => c.shape === 'square' && c.container === 'square' && c.n === 20))); sizes(); thumbs(); corner($('corner')); document.fonts.ready.then(() => corner($('corner')));
+  choose(Math.max(0, items.findIndex(c => c.shape === 'square' && c.container === 'square' && c.n === 20))); sizes(); thumbs(); crumbs(); corner($('corner')); document.fonts.ready.then(() => corner($('corner')));
   window.Cloths = { draw, dyes, items, corner }; // used by tools/make_hero.py
-  const ro = new ResizeObserver(() => { redraw(); sizes(); thumbs(); corner($('corner')); }); ro.observe(document.body);
+  const ro = new ResizeObserver(() => { redraw(); sizes(); thumbs(); crumbs(); corner($('corner')); }); ro.observe(document.body);
 }

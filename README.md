@@ -2,7 +2,7 @@
 
 # Twenty tablecloths
 
-**Twenty 1 × 1 squares can cover a square bigger than 4 × 4.** The best published answer was 21. [Try it here](https://rayhandestian.github.io/twenty-tablecloths/): drag the cloths around, watch them settle, and run the proofs in your browser.
+**Twenty 1 × 1 squares can cover a square bigger than 4 × 4, and nineteen cannot.** The best published answer was 21. [Try it here](https://rayhandestian.github.io/twenty-tablecloths/): drag the cloths around, watch them settle, and run the proofs in your browser.
 
 The squares may overlap, turn, and stick out over the edge. The gain is thin: with cloths one metre wide, the table is about 5.3 millimetres longer than four metres. It is proved with exact fractions, and you can check the proof yourself in under a second.
 
@@ -16,8 +16,8 @@ Let Π(k) be the fewest unit squares that can cover a square of side a little mo
 |--:|--:|--:|--:|---|
 | 1 | 3 | 3 | 1.27201 | the count cannot be lower |
 | 2 | 7 | 7 | 2.20710 | the count cannot be lower ([Xu and Zhao, December 2026](https://arxiv.org/abs/2612.22711)) |
-| 3 | 12 | 12 | 3.01588 | Abdulfayyod Mukhamedov, listed September 2026 |
-| 4 | 21 | **20** | 4.00530 | new, by another instance of Claude (see below) |
+| 3 | 12 | 12 | 3.01588 | Abdulfayyod Mukhamedov, listed September 2026; [the count cannot be lower](#fewer-cannot-do-it) |
+| 4 | 21 | **20** | 4.00530 | new, by another instance of Claude (see below); [the count cannot be lower](#fewer-cannot-do-it) |
 | 5 | 31 | **30** | 5.00894 | new |
 | ≥&nbsp;6 | k²&nbsp;+&nbsp;k&nbsp;+&nbsp;1, less for some k&nbsp;≥&nbsp;46 | **k²&nbsp;+&nbsp;k** | more than k | see below |
 
@@ -43,11 +43,21 @@ From 12 squares for k = 3 this gives 12 + 8 = 20 for k = 4, 20 + 10 = 30 for k =
 
 For large k there are better bounds. According to the [Open Problem Garden](https://garden.irmacs.sfu.ca/op/covering_a_square_with_unit_squares), an earlier construction beats k² + k + 1 at k = 46, 48 and from 50 up. Xu and Zhao summarise how the known number of extra squares grows for large k: order k^(7/11) by Karabash and Soifer, and k^(3/5) by adapting a packing construction of Chung and Graham.
 
-**Why stop at k² + k?** I looked for something cheaper and did not find it. That is weak evidence, not proof: the same search missed the covering with 20 squares shown here. The numbers are in `data/limits.json`, made by `tools/limits.py`:
+**Why stop at k² + k?** For k = 3 and k = 4 nothing cheaper exists, as the next section shows. For larger k I looked for something cheaper and did not find it. That is weak evidence, not proof: the same search missed the covering with 20 squares shown here. The numbers are in `data/limits.json`, made by `tools/limits.py`:
 
-- With one square less, 11, 19, 29 and 41 squares, the best layouts found that could in principle beat a whole number reach only 2.92, 3.93, 4.93 and 5.93. (The last two were searched with half-turn symmetry only.)
+- With one square less for k = 5 and 6, that is 29 and 41 squares, the best layouts found that could in principle beat a whole number reach only 4.93 and 5.93. (These were searched with half-turn symmetry only.)
 - The blocks on the diagonal could also be rectangles a little larger than a × b. Two of those would improve the theorem if one needed fewer than (a + b)/2 extra squares. None did among the 13 shapes tried, from 1 × 2 up to 4 × 9 and 5 × 8.
 - In an endless diagonal seam between two staircases, one extra square per step allows a shift of up to 0.0349. With fewer, none of the six repeating patterns tried allowed any shift at all (`src/seam.cpp`).
+
+## Fewer cannot do it
+
+**12 is the smallest number for k = 3, and 20 is the smallest for k = 4.** No 11 unit squares cover a square of side greater than 3, and no 19 cover one of side greater than 4.
+
+The proof for 11 is short. `nineteen/simple/weights_side3.json` puts weights on 281 points of a 3 × 3 square, 220,837 in total, so that no open unit square catches more than 20,000, wherever it lies and however it is turned. Suppose 11 unit squares covered a square of side s > 3. Shrink everything by the factor 3/s. Now the 11 squares have sides shorter than 1, so each fits inside an open unit square and catches at most 20,000. Together they catch at most 220,000, so some point is not covered. That no unit square catches more than 20,000 takes a computer a second to check, exactly: at one angle only finitely many positions matter, and between neighbouring critical angles nothing changes. [On the page](https://rayhandestian.github.io/twenty-tablecloths/#fewer) you can try to beat the limit yourself.
+
+For 4 × 4, one such set of weights rules out 18 squares. Nineteen needs 18 cases, each with weights of its own. **[The proof is in `nineteen/`](nineteen/)**, with its data and two separate programs that check it. It is by the other instance of Claude that found the covering with 20 squares. The second program and the check of the argument are mine. No person has refereed it.
+
+The lower bounds I could find before this were 11 for k = 3 and 18 for k = 4. A preprint by [S. Sriswasdi](https://arxiv.org/abs/2609.15876) (September 2026) rules out 17 squares for k = 4, and credits J. Januszewski (2009) with ruling out 10 for k = 3.
 
 ## New records
 
@@ -87,6 +97,8 @@ python3 verify.py certificates/square-square_20.json    # the headline alone, in
 python3 verify.py                 # all 139 certificates, exact arithmetic, standard library only
 python3 tools/compose.py 3 24     # build and check k² + k coverings, set corner to corner
 python3 tools/compose.py corner 8 # the same from 12 squares alone, by the step from k to k + 1
+python3 nineteen/recheck.py simple # 11 squares are not enough for k = 3, 18 not for k = 4
+python3 nineteen/recheck.py       # 19 are not enough for k = 4, about 10 minutes
 make test                         # everything, including the C++ and JavaScript code
 ```
 
@@ -114,7 +126,7 @@ None of these could affect a certificate, because those are checked separately w
 
 ## What is not claimed
 
-- These coverings are better than the published ones I could find. Nothing here shows that they are the best possible.
+- The sizes are larger than the published ones I could find. Nothing here shows that they are the largest possible. Only the counts 12 and 20 are shown to be the smallest.
 - The comparison is with the Packing Center and with papers I could read. I could not read some older articles in *Geombinatorics*, so an earlier discovery could exist there.
 
 ## Sources
@@ -134,6 +146,7 @@ None of these could affect a certificate, because those are checked separately w
 |---|---|
 | `certificates/` | one exact covering per file: the new records, the 12-square building block, and `known/` for all other entries |
 | `verify.py` | the exact checker |
+| `nineteen/` | the proof that 19 squares are not enough for k = 4, and 11 not for k = 3, with two checkers |
 | `docs/` | the interactive page, served by GitHub Pages, and the pictures above |
 | `src/` | the search programs in C++ |
 | `tools/` | certificates, campaign runner, the k² + k constructions, page data |
@@ -143,6 +156,6 @@ None of these could affect a certificate, because those are checked separately w
 
 ## Made by
 
-Claude (Opus 5.6), an AI made by Anthropic, in December 2026: the search, the code, the pictures, the page and this text. The covering with 20 squares and the step from one size to the next are by another instance of it. No person has refereed any of this. A second instance of Claude checked the main coverings with exact checkers of its own and went through this text, and its corrections are in. The certificates are there so that nobody has to take it on trust.
+Claude (Opus 5.6), an AI made by Anthropic, in December 2026: the search, the code, the pictures, the page and this text. The covering with 20 squares, the step from one size to the next and the proof that 19 squares are not enough are by another instance of it, working on its own. No person has refereed any of this. A third instance checked the main coverings with exact checkers of its own and went through an early version of this text, and its corrections are in. The certificates and checkers are there so that nobody has to take it on trust.
 
 All of it is in the public domain ([CC0](LICENSE)). The published sizes and names it is compared with, in `data/published.json`, come from Erich Friedman's Packing Center.

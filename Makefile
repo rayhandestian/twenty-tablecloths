@@ -27,6 +27,8 @@ test: all $(BIN)/test_energy $(BIN)/test_polish
 	python3 tests/test_verify.py
 	python3 tools/compose.py 3 16
 	python3 tools/compose.py corner 7
+	python3 nineteen/prove.py --cases
+	python3 nineteen/recheck.py simple
 	node tests/test_page_math.js
 	$(BIN)/test_energy
 	python3 tests/test_aligned.py $(BIN)/libcover.so

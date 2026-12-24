@@ -1,0 +1,32 @@
+name: Nineteen are not enough
+on:
+  push:
+    paths: ['nineteen/**', '.github/workflows/nineteen.yml']
+  pull_request:
+    paths: ['nineteen/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  second-checker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - run: g++ -O2 -march=native -std=c++17 -fopenmp -pthread -w -o test_sweeps test_sweeps.cpp && ./test_sweeps
+        working-directory: nineteen
+      - run: python3 recheck.py simple && python3 recheck.py
+        working-directory: nineteen
+  original-checker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - run: python3 simple/check_weights.py simple/weights_side3.json simple/weights_side4.json
+        working-directory: nineteen
+      - run: python3 prove.py
+        working-directory: nineteen
